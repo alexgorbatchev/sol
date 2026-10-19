@@ -14,7 +14,7 @@ class FileSearchIndex {
   
   private var db: OpaquePointer?
   private let dbPath: String
-  private let queue = DispatchQueue(label: "com.ospfranco.sol.filesearch.index")
+  private let queue = DispatchQueue(label: "com.alexgorbatchev.sol.filesearch.index")
   
   init() {
     let paths = NSSearchPathForDirectoriesInDomains(.applicationSupportDirectory, .userDomainMask, true)

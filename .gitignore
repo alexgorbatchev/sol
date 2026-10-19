@@ -1,3 +1,7 @@
+# Local scratch files
+#
+.tmp/
+
 # OSX
 #
 .DS_Store

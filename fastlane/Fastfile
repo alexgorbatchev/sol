@@ -19,7 +19,10 @@ platform :mac do
 
     version = get_version_number(xcodeproj: "./macos/sol.xcodeproj")
 
-    path = "/Users/osp/Developer/sol/"
+    # Fastlane user code (as opposed to action code) runs with Dir.pwd set to
+    # this fastlane/ directory, so the project root is always one level up.
+    # Computed instead of hardcoded so this works on any machine/checkout.
+    path = File.expand_path("..", Dir.pwd) + "/"
     appFileName = path + "Sol.app"
     zipFileName = path + "releases/" + version + ".zip"
     dmgFileName = path + "releases/" + version + ".dmg"
@@ -35,8 +38,7 @@ platform :mac do
 
     notarize(
       package: appFileName,
-      username: "ospfranco@protonmail.com",
-      asc_provider: "24CMR7378R"
+      username: "alex.gorbatchev@gmail.com"
     )
 
     zip(
@@ -61,7 +63,7 @@ platform :mac do
 
     release_notes = lane_context[SharedValues::SET_GITHUB_RELEASE_JSON]["body"]
 
-    file_url = "https://github.com/ospfranco/sol/releases/download/" + version + "/" + version + ".zip"
+    file_url = "https://github.com/alexgorbatchev/sol/releases/download/" + version + "/" + version + ".zip"
     
     
     Dir.chdir("..") do
