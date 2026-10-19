@@ -1,8 +1,8 @@
 import clsx from "clsx";
+import { AppText } from "components/AppText";
 import { useBoolean } from "hooks";
 import React, { type FC } from "react";
 import {
-	Text,
 	TouchableOpacity,
 	type TouchableOpacityProps,
 } from "react-native";
@@ -27,7 +27,7 @@ export const SolButton: FC<Props> = ({ title, ...props }) => {
 			)}
 			{...props}
 		>
-			<Text className="font-medium text-sm text-white">{title}</Text>
+			<AppText className="font-medium text-sm text-white">{title}</AppText>
 		</TouchableOpacity>
 	);
 };

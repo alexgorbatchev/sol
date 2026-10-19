@@ -1,9 +1,10 @@
 import { Assets } from "assets";
 import Chance from "chance";
+import { AppText } from "components/AppText";
 import { FileIcon } from "components/FileIcon";
 import { solNative } from "lib/SolNative";
 import { nanoid } from "nanoid";
-import { Clipboard, Linking, Text, View } from "react-native";
+import { Clipboard, Linking, View } from "react-native";
 import type { IRootStore } from "store";
 import { v4 as uuidv4 } from "uuid";
 import { systemPreferenceItems } from "./systemPreferences";
@@ -353,7 +354,7 @@ export function createBaseItems(store: IRootStore) {
 			IconComponent: () => {
 				return (
 					<View className="w-6 h-6 rounded items-center justify-center bg-black">
-						<Text className="text-white">→</Text>
+						<AppText className="text-white">→</AppText>
 					</View>
 				);
 			},
@@ -368,7 +369,7 @@ export function createBaseItems(store: IRootStore) {
 			IconComponent: () => {
 				return (
 					<View className="w-6 h-6 rounded items-center justify-center bg-black">
-						<Text className="text-white">←</Text>
+						<AppText className="text-white">←</AppText>
 					</View>
 				);
 			},

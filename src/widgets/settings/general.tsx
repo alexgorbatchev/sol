@@ -1,11 +1,12 @@
 import { Assets } from "assets";
 import clsx from "clsx";
+import { AppText } from "components/AppText";
 import { Dropdown } from "components/Dropdown";
 import { Input } from "components/Input";
 import { MySwitch } from "components/MySwitch";
 import { solNative } from "lib/SolNative";
 import { observer } from "mobx-react-lite";
-import { Image, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { Image, ScrollView, TouchableOpacity, View } from "react-native";
 import { useStore } from "store";
 
 export const isValidCustomSearchEngineUrl = (url: string) => {
@@ -26,10 +27,10 @@ export const General = observer(() => {
 		>
 			<View className="flex-row items-center p-3 subBg rounded-lg border border-lightBorder dark:border-darkBorder">
 				<View className="flex-1">
-					<Text className="text-sm text">Open at Login</Text>
-					<Text className="text-xxs text-neutral-500 dark:text-neutral-400">
+					<AppText className="text-sm text">Open at Login</AppText>
+					<AppText className="text-xxs text-neutral-500 dark:text-neutral-400">
 						Launch Sol when your computer starts
-					</Text>
+					</AppText>
 				</View>
 				<MySwitch
 					value={store.ui.launchAtLogin}
@@ -38,7 +39,7 @@ export const General = observer(() => {
 			</View>
 			<View className="z-20 p-3 subBg gap-3 rounded-lg border border-lightBorder dark:border-darkBorder">
 				<View className="flex-row items-center z-30">
-					<Text className="flex-1 text-sm">Global Shortcut</Text>
+					<AppText className="flex-1 text-sm">Global Shortcut</AppText>
 					<Dropdown
 						className="w-64"
 						value={store.ui.globalShortcut}
@@ -54,7 +55,7 @@ export const General = observer(() => {
 				</View>
 				<View className="border-t border-lightBorder dark:border-darkBorder" />
 				<View className="flex-row items-center z-20">
-					<Text className="flex-1">Search Engine</Text>
+					<AppText className="flex-1">Search Engine</AppText>
 					<Dropdown
 						className="w-64"
 						value={store.ui.searchEngine}
@@ -88,18 +89,18 @@ export const General = observer(() => {
 								placeholder="https://google.com/search?q=%s"
 							/>
 						</View>
-						<Text className="text-xs text-neutral-500 dark:text-neutral-400 mt-1 ml-1">
+						<AppText className="text-xs text-neutral-500 dark:text-neutral-400 mt-1 ml-1">
 							Use %s in place of the search term
-						</Text>
+						</AppText>
 					</View>
 				)}
 			</View>
 
 			<View className="z-10 p-3 gap-1 subBg rounded-lg border border-lightBorder dark:border-darkBorder">
-				<Text className="">File Search Paths</Text>
-				<Text className="text-xxs text-neutral-500 dark:text-neutral-400">
+				<AppText className="">File Search Paths</AppText>
+				<AppText className="text-xxs text-neutral-500 dark:text-neutral-400">
 					Add folders for the Search Files functionality.
-				</Text>
+				</AppText>
 				<View className="mt-2">
 					{store.ui.searchFolders.map((folder, idx) => {
 						return (
@@ -112,7 +113,7 @@ export const General = observer(() => {
 									"bg-neutral-200 dark:bg-neutral-800": idx % 2 !== 0,
 								})}
 							>
-								<Text className="flex-1 text-sm">{folder}</Text>
+								<AppText className="flex-1 text-sm">{folder}</AppText>
 								<TouchableOpacity
 									onPress={() => {
 										store.ui.removeSearchFolder(folder);
@@ -135,9 +136,9 @@ export const General = observer(() => {
 							store.ui.reindexAll();
 						}}
 					>
-						<Text className="text-neutral-500">
+						<AppText className="text-neutral-500">
 							{store.ui.isIndexing ? "Indexing..." : "Re-index"}
-						</Text>
+						</AppText>
 					</TouchableOpacity>
 					<TouchableOpacity
 						onPress={async () => {
@@ -153,13 +154,13 @@ export const General = observer(() => {
 							} catch (e) {}
 						}}
 					>
-						<Text className="text-blue-500">Add folder</Text>
+						<AppText className="text-blue-500">Add folder</AppText>
 					</TouchableOpacity>
 				</View>
 			</View>
 			<View className="p-3 subBg gap-3 rounded-lg border border-lightBorder dark:border-darkBorder">
 				<View className="flex-row items-center z-20">
-					<Text className="flex-1">Show Window on Screen with</Text>
+					<AppText className="flex-1">Show Window on Screen with</AppText>
 					<Dropdown
 						className="w-64"
 						value={store.ui.showWindowOn}
@@ -177,7 +178,7 @@ export const General = observer(() => {
 				</View>
 				<View className="border-t border-lightBorder dark:border-darkBorder z-0" />
 				<View className="flex-row items-center">
-					<Text className="flex-1">Show In-App Calendar</Text>
+					<AppText className="flex-1">Show In-App Calendar</AppText>
 					<MySwitch
 						value={store.ui.calendarEnabled}
 						onValueChange={store.ui.setCalendarEnabled}
@@ -185,7 +186,7 @@ export const General = observer(() => {
 				</View>
 				<View className="border-t border-lightBorder dark:border-darkBorder" />
 				<View className="flex-row items-center">
-					<Text className="flex-1">Show Browser Bookmarks</Text>
+					<AppText className="flex-1">Show Browser Bookmarks</AppText>
 					<MySwitch
 						value={store.ui.showInAppBrowserBookMarks}
 						onValueChange={store.ui.setShowInAppBrowserBookmarks}
@@ -193,7 +194,7 @@ export const General = observer(() => {
 				</View>
 				<View className="border-t border-lightBorder dark:border-darkBorder" />
 				<View className="flex-row items-center">
-					<Text className="flex-1">Show upcoming event in Menu Bar</Text>
+					<AppText className="flex-1">Show upcoming event in Menu Bar</AppText>
 					<MySwitch
 						value={store.ui.showUpcomingEvent}
 						onValueChange={store.ui.setShowUpcomingEvent}
@@ -201,7 +202,7 @@ export const General = observer(() => {
 				</View>
 				<View className="border-t border-lightBorder dark:border-darkBorder" />
 				<View className="flex-row items-center">
-					<Text className="flex-1">Save clipboard history</Text>
+					<AppText className="flex-1">Save clipboard history</AppText>
 					<MySwitch
 						value={store.clipboard.saveHistory}
 						onValueChange={store.clipboard.setSaveHistory}
@@ -209,7 +210,7 @@ export const General = observer(() => {
 				</View>
 				<View className="border-t border-lightBorder dark:border-darkBorder" />
 				<View className="flex-row items-center">
-					<Text className="flex-1">Forward Media Keys to Music Player</Text>
+					<AppText className="flex-1">Forward Media Keys to Music Player</AppText>
 					<MySwitch
 						value={store.ui.mediaKeyForwardingEnabled}
 						onValueChange={() => {
@@ -222,13 +223,13 @@ export const General = observer(() => {
 			</View>
 			<View className="flex-row items-center p-3 subBg rounded-lg border border-lightBorder dark:border-darkBorder">
 				<View className="flex-1">
-					<Text className="text-sm text">Reload Config</Text>
-					<Text className="text-xxs text-neutral-500 dark:text-neutral-400">
+					<AppText className="text-sm text">Reload Config</AppText>
+					<AppText className="text-xxs text-neutral-500 dark:text-neutral-400">
 						Re-read ~/.config/sol/config.json
-					</Text>
+					</AppText>
 				</View>
 				<TouchableOpacity onPress={() => store.ui.reloadJsonConfig()}>
-					<Text className="text-blue-500">Reload</Text>
+					<AppText className="text-blue-500">Reload</AppText>
 				</TouchableOpacity>
 			</View>
 		</ScrollView>

@@ -407,6 +407,13 @@ class SolNative: RCTEventEmitter {
     resolve(bookmarks)
   }
 
+  @objc func getSystemFontFamilies(
+    _ resolve: RCTPromiseResolveBlock,
+    rejecter _: RCTPromiseRejectBlock
+  ) {
+    resolve(FontHelper.getAvailableFontFamilies())
+  }
+
   @objc func quit() {
     DispatchQueue.main.async {
       NSApplication.shared.terminate(self)

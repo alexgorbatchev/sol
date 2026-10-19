@@ -1,5 +1,6 @@
 import { Icons } from "assets";
 import clsx from "clsx";
+import { AppText } from "components/AppText";
 import { BackButton } from "components/BackButton";
 import { Input } from "components/Input";
 import { MySwitch } from "components/MySwitch";
@@ -9,7 +10,6 @@ import { observer } from "mobx-react-lite";
 import React, { type FC, useEffect, useRef, useState } from "react";
 import {
 	Image,
-	Text,
 	type TextInput,
 	TouchableOpacity,
 	View,
@@ -107,7 +107,7 @@ export const CreateItemWidget: FC<Props> = observer(({ style }) => {
 			{!iconSelectorOpen && (
 				<View className={clsx(`flex-1 p-12`)}>
 					<View className="flex-row items-center py-2">
-						<Text className="w-24 font-bold text-right mr-2">Icon</Text>
+						<AppText className="w-24 font-bold text-right mr-2">Icon</AppText>
 						<View className="flex-[1.5]">
 							<TouchableOpacity
 								onPress={() => setIconSelectorOpen(!iconSelectorOpen)}
@@ -134,7 +134,7 @@ export const CreateItemWidget: FC<Props> = observer(({ style }) => {
 						</View>
 					</View>
 					<View className="flex-row items-center py-2">
-						<Text className="w-24 font-bold text-right mr-2">Name</Text>
+						<AppText className="w-24 font-bold text-right mr-2">Name</AppText>
 						<View className="flex-1">
 							<Input
 								inputRef={nameInputRef}
@@ -148,7 +148,7 @@ export const CreateItemWidget: FC<Props> = observer(({ style }) => {
 						</View>
 					</View>
 					<View className="flex-row py-2 items-center">
-						<Text className="mr-2 w-24 text-right font-bold">Link</Text>
+						<AppText className="mr-2 w-24 text-right font-bold">Link</AppText>
 
 						<Input
 							inputRef={textInputRef}

@@ -22,7 +22,8 @@ platform :mac do
     path = "/Users/osp/Developer/sol/"
     appFileName = path + "Sol.app"
     zipFileName = path + "releases/" + version + ".zip"
-    
+    dmgFileName = path + "releases/" + version + ".dmg"
+
     gym(
       scheme: "release",
       configuration: "Release",
@@ -44,12 +45,18 @@ platform :mac do
       symlinks: true
     )
 
+    dmg(
+      path: appFileName,
+      output_path: dmgFileName,
+      volume_name: "Sol"
+    )
+
     set_github_release(
-      repository_name: "ospfranco/sol",
+      repository_name: "alexgorbatchev/sol",
       api_token: ENV["GITHUB_API_TOKEN"],
       tag_name: version,
       is_generate_release_notes: true,
-      upload_assets: [zipFileName]
+      upload_assets: [zipFileName, dmgFileName]
     )
 
     release_notes = lane_context[SharedValues::SET_GITHUB_RELEASE_JSON]["body"]

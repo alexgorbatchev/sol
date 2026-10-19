@@ -1,12 +1,13 @@
 import { LegendList, type LegendListRef } from "@legendapp/list/react-native";
 import clsx from "clsx";
+import { AppText } from "components/AppText";
 import { FileIcon } from "components/FileIcon";
 import { Key } from "components/Key";
 import { LoadingBar } from "components/LoadingBar";
 import { MainInput } from "components/MainInput";
 import { observer } from "mobx-react-lite";
 import { type FC, useEffect, useRef } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import { useStore } from "store";
 
 interface Props {
@@ -30,21 +31,21 @@ const RenderItem = observer(({ item, index }: any) => {
 						<FileIcon url={item.url} className={"w-6 h-6"} />
 					</View>
 				)}
-				<Text
+				<AppText
 					numberOfLines={1}
 					className={clsx("ml-3 flex-1", {
 						"text-white dark:text-white": isActive,
 					})}
 				>
 					{item.name}
-				</Text>
-				<Text
+				</AppText>
+				<AppText
 					className={clsx("darker-text text-xs", {
 						"text-white dark:text-white": isActive,
 					})}
 				>
 					{item.url?.slice(0, 45)}
-				</Text>
+				</AppText>
 			</View>
 		</View>
 	);
@@ -88,9 +89,9 @@ export const FileSearchWidget: FC<Props> = observer(() => {
 				ref={listRef}
 				ListEmptyComponent={
 					<View className="flex-1 justify-center items-center">
-						<Text className="dark:text-neutral-700 text-sm text-neutral-500">
+						<AppText className="dark:text-neutral-700 text-sm text-neutral-500">
 							No items
-						</Text>
+						</AppText>
 					</View>
 				}
 				keyExtractor={(_, index) => index.toString()}
@@ -99,10 +100,10 @@ export const FileSearchWidget: FC<Props> = observer(() => {
 
 			{data.length > 0 && (
 				<View className="py-2 px-4 flex-row items-center justify-end gap-1 subBg">
-					<Text className="text-sm mr-2">Open Folder</Text>
+					<AppText className="text-sm mr-2">Open Folder</AppText>
 					<Key symbol={"⇧"} />
 					<Key symbol={"⏎"} />
-					<Text className="text-sm mx-2">Open</Text>
+					<AppText className="text-sm mx-2">Open</AppText>
 					<Key symbol={"⏎"} primary />
 				</View>
 			)}

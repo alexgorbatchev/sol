@@ -1,6 +1,7 @@
 import clsx from "clsx";
+import { AppText } from "components/AppText";
 import type { FC } from "react";
-import { Text, View, type ViewStyle } from "react-native";
+import { View, type ViewStyle } from "react-native";
 
 interface IProps {
 	title?: string;
@@ -15,13 +16,13 @@ export const Key: FC<IProps> = ({ title, primary = false, style, symbol }) => {
 	return (
 		<View className="items-center gap-2 flex-row" style={style}>
 			{!!title && (
-				<Text
+				<AppText
 					className={clsx(
 						"text-center font-semibold text-neutral-600 dark:text-neutral-300",
 					)}
 				>
 					{title.trim()}
-				</Text>
+				</AppText>
 			)}
 
 			{!!symbol && (
@@ -34,7 +35,7 @@ export const Key: FC<IProps> = ({ title, primary = false, style, symbol }) => {
 						},
 					)}
 				>
-					<Text className="text-xs text-center">{symbol}</Text>
+					<AppText className="text-xs text-center">{symbol}</AppText>
 				</View>
 			)}
 		</View>

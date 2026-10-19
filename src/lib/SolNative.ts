@@ -89,6 +89,7 @@ class SolNative extends NativeEventEmitter {
 	hideNotch: () => void;
 	hasFullDiskAccess: () => Promise<boolean>;
 	getSafariBookmarks: () => Promise<any>;
+	getSystemFontFamilies: () => Promise<string[]>;
 	quit: () => void;
 	setStatusBarItemTitle: (title: string) => void;
 	setMediaKeyForwardingEnabled: (enabled: boolean) => Promise<void>;
@@ -212,6 +213,7 @@ class SolNative extends NativeEventEmitter {
 		this.hideNotch = module.hideNotch;
 		this.hasFullDiskAccess = module.hasFullDiskAccess;
 		this.getSafariBookmarks = module.getSafariBookmarks;
+		this.getSystemFontFamilies = module.getSystemFontFamilies;
 
 		this.quit = module.quit;
 

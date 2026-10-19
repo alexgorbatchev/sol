@@ -1,10 +1,10 @@
 import clsx from "clsx";
+import { AppText } from "components/AppText";
 import { useBoolean } from "hooks";
 import type React from "react";
 import type { FC } from "react";
 import {
 	type ImageSourcePropType,
-	Text,
 	type TouchableOpacityProps,
 	View,
 	type ViewStyle,
@@ -55,13 +55,13 @@ export const SelectableButton: FC<SelectableButtonProps> = ({
 				{!!icon && <Image source={icon} className="w-6 h-6" />}
 				{leftItem}
 				{!!title && (
-					<Text
+					<AppText
 						className={clsx(`text-sm`, {
 							"text-white": selected || hovered,
 						})}
 					>
 						{title}
-					</Text>
+					</AppText>
 				)}
 			</View>
 		</TouchableWithoutFeedback>

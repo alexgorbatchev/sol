@@ -1,5 +1,6 @@
 import { LegendList, type LegendListRef } from "@legendapp/list/react-native";
 import clsx from "clsx";
+import { AppText } from "components/AppText";
 import { FileIcon } from "components/FileIcon";
 import { Key } from "components/Key";
 import { LoadingBar } from "components/LoadingBar";
@@ -10,7 +11,6 @@ import {
 	Image,
 	ScrollView,
 	StyleSheet,
-	Text,
 	TouchableOpacity,
 	View,
 	type ViewStyle,
@@ -82,14 +82,14 @@ const RenderItem = observer(
 					/>
 				)}
 
-				<Text
+				<AppText
 					className={clsx("text-xs text flex-1", {
 						"text-white": isActive,
 					})}
 					numberOfLines={1}
 				>
 					{item.text.trim()}
-				</Text>
+				</AppText>
 			</TouchableOpacity>
 		);
 	},
@@ -127,7 +127,7 @@ export const ClipboardWidget: FC<Props> = observer(() => {
 						recycleItems
 						ListEmptyComponent={
 							<View className="flex-1 justify-center items-center">
-								<Text className="darker-text">[ ]</Text>
+								<AppText className="darker-text">[ ]</AppText>
 							</View>
 						}
 						renderItem={RenderItem}
@@ -140,9 +140,9 @@ export const ClipboardWidget: FC<Props> = observer(() => {
 							contentContainerStyle={{ padding: 12 }}
 						>
 							{!data[selectedIndex].url && (
-								<Text className="text-xs">
+								<AppText className="text-xs">
 									{truncateText(data[selectedIndex]?.text)}
-								</Text>
+								</AppText>
 							)}
 
 							{!!data[selectedIndex].url &&
@@ -165,9 +165,9 @@ export const ClipboardWidget: FC<Props> = observer(() => {
 											url={`file://${data[selectedIndex].url}`}
 											className="h-20 w-20"
 										/>
-										<Text className="font-mono">
+										<AppText className="font-mono">
 											{data[selectedIndex].text}
-										</Text>
+										</AppText>
 									</View>
 								)}
 						</ScrollView>
@@ -176,11 +176,11 @@ export const ClipboardWidget: FC<Props> = observer(() => {
 			</View>
 			{/* Shortcut bar at the bottom */}
 			<View className="py-2 px-4 flex-row items-center justify-end gap-1 subBg border-t border-color">
-				<Text className="text-xs darker-text mr-1">Delete Item</Text>
+				<AppText className="text-xs darker-text mr-1">Delete Item</AppText>
 				<Key symbol={"⇧"} />
 				<Key symbol={"⌫"} />
 				<View className="mx-2" />
-				<Text className={"text-xs mr-1"}>Paste</Text>
+				<AppText className={"text-xs mr-1"}>Paste</AppText>
 				<Key symbol={"⏎"} primary />
 			</View>
 		</View>

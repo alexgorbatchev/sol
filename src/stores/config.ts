@@ -24,6 +24,10 @@ export const PORTABLE_KEYS = [
 	"hyperKeyEnabled",
 	"customItems",
 	"disabledItemIds",
+	"fontFamily",
+	"fontSizeScale",
+	"translationWidgetFontFamily",
+	"calendarWidgetFontFamily",
 ] as const;
 
 export const RUNTIME_CONFIG_KEYS = [

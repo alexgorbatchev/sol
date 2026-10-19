@@ -1,7 +1,8 @@
+import { AppText } from "components/AppText";
 import { Dropdown } from "components/Dropdown";
 import { languages } from "lib/languages";
 import { observer } from "mobx-react-lite";
-import { Text, View } from "react-native";
+import { View } from "react-native";
 import { useStore } from "store";
 
 export const Translate = observer(() => {
@@ -10,11 +11,11 @@ export const Translate = observer(() => {
 	return (
 		<View className="flex-1 py-5 px-5">
 			<View className="p-3 subBg rounded-lg border border-lightBorder dark:border-darkBorder gap-1">
-				<Text className="text-xxs text">
+				<AppText className="text-xxs text">
 					Select up to 3 languages for translation
-				</Text>
+				</AppText>
 				<View className="flex-row items-center py-2 z-20">
-					<Text className="flex-1">First language</Text>
+					<AppText className="flex-1">First language</AppText>
 
 					<Dropdown
 						className="w-40"
@@ -29,7 +30,7 @@ export const Translate = observer(() => {
 					/>
 				</View>
 				<View className="flex-row items-center py-2 z-10">
-					<Text className="flex-1">Second language</Text>
+					<AppText className="flex-1">Second language</AppText>
 
 					<Dropdown
 						className="w-40"
@@ -44,7 +45,7 @@ export const Translate = observer(() => {
 					/>
 				</View>
 				<View className="flex-row items-center py-2">
-					<Text className="flex-1">Third language</Text>
+					<AppText className="flex-1">Third language</AppText>
 
 					<Dropdown
 						className="w-40"

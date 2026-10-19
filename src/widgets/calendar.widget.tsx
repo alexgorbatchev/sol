@@ -1,9 +1,10 @@
+import { AppText } from "components/AppText";
 import { Key } from "components/Key";
 import { solNative } from "lib/SolNative";
 import { DateTime } from "luxon";
 import { observer } from "mobx-react-lite";
 import React, { type FC, useEffect } from "react";
-import { Text, TouchableOpacity, View } from "react-native";
+import { TouchableOpacity, View } from "react-native";
 import { useStore } from "store";
 import { Widget } from "stores/ui.store";
 
@@ -29,7 +30,7 @@ export const CalendarWidget: FC = observer(() => {
 				}}
 			>
 				<View className="py-2 px-3">
-					<Text className="text-sm">Click to grant calendar access</Text>
+					<AppText className="text-sm">Click to grant calendar access</AppText>
 				</View>
 			</TouchableOpacity>
 		);
@@ -50,24 +51,24 @@ export const CalendarWidget: FC = observer(() => {
 					backgroundColor: store.calendar.upcomingEvent.color,
 				}}
 			/>
-			<Text className="font-semibold text-sm">
+			<AppText className="font-semibold text-sm">
 				{store.calendar.upcomingEvent.title?.trim()}
-			</Text>
+			</AppText>
 			{diff > 0 ? (
-				<Text>
-					<Text className="text-sm text-neutral-500 dark:text-neutral-400">
+				<AppText>
+					<AppText className="text-sm text-neutral-500 dark:text-neutral-400">
 						in{" "}
-					</Text>
-					<Text className="text-sm font-semibold">{diff}</Text>
-					<Text className="text-sm text-neutral-500 dark:text-neutral-400">
+					</AppText>
+					<AppText className="text-sm font-semibold">{diff}</AppText>
+					<AppText className="text-sm text-neutral-500 dark:text-neutral-400">
 						{" "}
 						minutes
-					</Text>
-				</Text>
+					</AppText>
+				</AppText>
 			) : (
-				<Text className="text-sm text-neutral-500 dark:text-neutral-400">
+				<AppText className="text-sm text-neutral-500 dark:text-neutral-400">
 					has started
-				</Text>
+				</AppText>
 			)}
 			<View className="flex-1" />
 			<Key

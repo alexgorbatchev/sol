@@ -4,6 +4,7 @@ import { type FC, useState } from "react";
 import { View } from "react-native";
 import { useStore } from "store";
 import { About } from "./settings/about";
+import { Appearance } from "./settings/appearance";
 import { Calendars } from "./settings/calendars";
 import { General } from "./settings/general";
 import { Items } from "./settings/items";
@@ -17,7 +18,8 @@ type ITEM =
 	| "TRANSLATE"
 	| "ITEMS"
 	| "SCRIPTS"
-	| "CALENDARS";
+	| "CALENDARS"
+	| "APPEARANCE";
 
 export const SettingsWidget: FC = observer(() => {
 	const store = useStore();
@@ -32,6 +34,7 @@ export const SettingsWidget: FC = observer(() => {
 				{selected === "TRANSLATE" && <Translate />}
 				{selected === "SCRIPTS" && <Scripts />}
 				{selected === "CALENDARS" && <Calendars />}
+				{selected === "APPEARANCE" && <Appearance />}
 				{selected === "ABOUT" && <About />}
 			</View>
 			{showKeyboardRecorder && (

@@ -1,6 +1,7 @@
+import { AppText } from "components/AppText";
 import { MySwitch } from "components/MySwitch";
 import { observer } from "mobx-react-lite";
-import { ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { ScrollView, TouchableOpacity, View } from "react-native";
 import { useStore } from "store";
 
 export const Calendars = observer(() => {
@@ -18,10 +19,10 @@ export const Calendars = observer(() => {
 			<View className="p-3 subBg gap-3 rounded-lg border border-lightBorder dark:border-darkBorder">
 				<View className="flex-row items-center">
 					<View className="flex-1">
-						<Text className="text-sm text">Show In-App Calendar</Text>
-						<Text className="text-xxs text-neutral-500 dark:text-neutral-400">
+						<AppText className="text-sm text">Show In-App Calendar</AppText>
+						<AppText className="text-xxs text-neutral-500 dark:text-neutral-400">
 							Display calendar events inside Sol.
-						</Text>
+						</AppText>
 					</View>
 					<MySwitch
 						value={store.ui.calendarEnabled}
@@ -31,12 +32,12 @@ export const Calendars = observer(() => {
 				<View className="border-t border-lightBorder dark:border-darkBorder" />
 				<View className="flex-row items-center">
 					<View className="flex-1">
-						<Text className="text-sm text">
+						<AppText className="text-sm text">
 							Show Upcoming Event In Menu Bar
-						</Text>
-						<Text className="text-xxs text-neutral-500 dark:text-neutral-400">
+						</AppText>
+						<AppText className="text-xxs text-neutral-500 dark:text-neutral-400">
 							Show the next event title and time in the menu bar.
-						</Text>
+						</AppText>
 					</View>
 					<MySwitch
 						value={store.ui.showUpcomingEvent}
@@ -46,19 +47,19 @@ export const Calendars = observer(() => {
 			</View>
 
 			<View className="p-3 subBg gap-2 rounded-lg border border-lightBorder dark:border-darkBorder">
-				<Text className="text-sm text">Calendar Sources</Text>
+				<AppText className="text-sm text">Calendar Sources</AppText>
 
 				{!hasCalendarAccess && (
-					<Text className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
+					<AppText className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
 						Calendar access is not granted yet. Enable calendar access in system
 						settings to manage sources.
-					</Text>
+					</AppText>
 				)}
 				<View className="flex-row items-center justify-between">
-					<Text className="text-xs text-neutral-500 dark:text-neutral-400">
+					<AppText className="text-xs text-neutral-500 dark:text-neutral-400">
 						Selected {store.calendar.selectedCalendarIds.length} of{" "}
 						{store.calendar.calendars.length}
-					</Text>
+					</AppText>
 					<View className="flex-row items-center gap-3">
 						<TouchableOpacity
 							onPress={store.calendar.selectAllCalendars}
@@ -66,7 +67,7 @@ export const Calendars = observer(() => {
 								!hasCalendarAccess || store.calendar.calendars.length === 0
 							}
 						>
-							<Text className="text-blue-500 text-xs">Select all</Text>
+							<AppText className="text-blue-500 text-xs">Select all</AppText>
 						</TouchableOpacity>
 						<TouchableOpacity
 							onPress={store.calendar.clearCalendarSelection}
@@ -74,15 +75,15 @@ export const Calendars = observer(() => {
 								!hasCalendarAccess || store.calendar.calendars.length === 0
 							}
 						>
-							<Text className="text-blue-500 text-xs">Clear</Text>
+							<AppText className="text-blue-500 text-xs">Clear</AppText>
 						</TouchableOpacity>
 					</View>
 				</View>
 
 				{store.calendar.calendars.length === 0 && (
-					<Text className="text-xs text-neutral-500 dark:text-neutral-400">
+					<AppText className="text-xs text-neutral-500 dark:text-neutral-400">
 						No calendars found.
-					</Text>
+					</AppText>
 				)}
 
 				{store.calendar.calendars.map((calendar, idx) => {
@@ -93,7 +94,7 @@ export const Calendars = observer(() => {
 								<View className="border-t border-lightBorder dark:border-darkBorder" />
 							)}
 							<View className="flex-row items-center py-2">
-								<Text className="text-sm text flex-1">{calendar.title}</Text>
+								<AppText className="text-sm text flex-1">{calendar.title}</AppText>
 								<MySwitch
 									value={isSelected}
 									onValueChange={() => {

@@ -1,6 +1,7 @@
 import { LegendList } from '@legendapp/list'
 import { Assets, Icons } from 'assets'
 import clsx from 'clsx'
+import { AppText } from 'components/AppText'
 import Favicon from 'components/Favicon'
 import { FileIcon } from 'components/FileIcon'
 import { MySwitch } from 'components/MySwitch'
@@ -8,7 +9,6 @@ import { renderToKeys } from 'lib/shortcuts'
 import { observer } from 'mobx-react-lite'
 import {
   Image,
-  Text,
   TouchableOpacity,
   TouchableWithoutFeedback,
   View,
@@ -62,7 +62,7 @@ const RenderItem = observer(({ item, index }: any) => {
       {!!item.url && item.type != ItemType.BOOKMARK && (
         <FileIcon url={item.url} className={'w-6 h-6'} />
       )}
-      {item.type !== ItemType.CUSTOM && !!item.icon && <Text>{item.icon}</Text>}
+      {item.type !== ItemType.CUSTOM && !!item.icon && <AppText>{item.icon}</AppText>}
       {item.type === ItemType.CUSTOM && !!item.icon && (
         <View className="w-6 h-6 rounded items-center justify-center bg-white dark:bg-black">
           {/* @ts-expect-error */}
@@ -94,9 +94,9 @@ const RenderItem = observer(({ item, index }: any) => {
           className="h-6 w-6"
         />
       )}
-      <Text className="flex-1" numberOfLines={1}>
+      <AppText className="flex-1" numberOfLines={1}>
         {item.name}
-      </Text>
+      </AppText>
       <TouchableWithoutFeedback
         onPress={() => {
           if (!isDisabled) {
@@ -120,7 +120,7 @@ const RenderItem = observer(({ item, index }: any) => {
                 </TouchableOpacity>
               </View>
             ) : (
-              <Text className="text-xs text-accent">{isDisabled ? 'Disabled' : 'Click to set'}</Text>
+              <AppText className="text-xs text-accent">{isDisabled ? 'Disabled' : 'Click to set'}</AppText>
             )}
           </View>
         </View>
@@ -169,15 +169,15 @@ export const Items = observer(() => {
       <View className="flex-1 p-2 gap-1 subBg rounded-lg border border-lightBorder dark:border-darkBorder">
         <View className="flex-row gap-8 p-4">
           <View className="flex-1">
-            <Text className="text">Global Shortcuts</Text>
+            <AppText className="text">Global Shortcuts</AppText>
           </View>
           <TouchableOpacity onPress={store.ui.restoreDefaultShorcuts}>
-            <Text className="text-blue-500 text-sm">Restore Defaults</Text>
+            <AppText className="text-blue-500 text-sm">Restore Defaults</AppText>
           </TouchableOpacity>
         </View>
         <View className="border-t border-lightBorder dark:border-darkBorder z-0" />
         <View className='flex-row p-3 justify-between'>
-          <Text>Enable Hyper Key (Caps Lock into ⌘ + ⌥ + ⌃ + ⇧)</Text>
+          <AppText>Enable Hyper Key (Caps Lock into ⌘ + ⌥ + ⌃ + ⇧)</AppText>
           <MySwitch value={store.ui.hyperKeyEnabled}
             onValueChange={store.ui.setHyperKeyEnabled} />
         </View>
@@ -203,12 +203,12 @@ export const Items = observer(() => {
               }
             )}
           >
-            <Text className="text-base">⌨</Text>
+            <AppText className="text-base">⌨</AppText>
           </TouchableOpacity>
         </View>
         {shortcutSearchFilter && (
           <View className="flex-row items-center gap-2 ml-2 mt-2 p-2 bg-accent/10 rounded">
-            <Text className="text-sm">Filtering by shortcut:</Text>
+            <AppText className="text-sm">Filtering by shortcut:</AppText>
             <View className="flex-row items-center gap-1">
               {renderToKeys(shortcutSearchFilter)}
             </View>

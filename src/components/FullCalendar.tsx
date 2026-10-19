@@ -1,5 +1,6 @@
 import { LegendList } from "@legendapp/list/react-native";
 import clsx from "clsx";
+import { AppText } from "components/AppText";
 import { useBoolean } from "hooks";
 import { solNative } from "lib/SolNative";
 import { DateTime } from "luxon";
@@ -9,7 +10,7 @@ import { Linking, Text, TouchableWithoutFeedback, View } from "react-native";
 import { useStore } from "store";
 import { LoadingBar } from "./LoadingBar";
 
-const CalendarItem = ({ item }: { item: INativeEvent }) => {
+const CalendarItem = observer(({ item }: { item: INativeEvent }) => {
 	const store = useStore();
 	const [hovered, hoverOn, hoverOff] = useBoolean();
 	const lStart = DateTime.fromISO(item.date);
@@ -56,7 +57,7 @@ const CalendarItem = ({ item }: { item: INativeEvent }) => {
 					style={style}
 				/>
 
-				<Text
+				<AppText
 					numberOfLines={1}
 					className={clsx(
 						"flex-1 pr-10 text-sm dark:text-stone-300 text-neutral-600",
@@ -67,16 +68,14 @@ const CalendarItem = ({ item }: { item: INativeEvent }) => {
 					)}
 				>
 					{item.title?.trim()}
-				</Text>
+				</AppText>
 
 				{!item.isAllDay && (
-					<Text
+					<AppText
 						className={clsx("dark:text-neutral-400 text-xxs", {
 							"text-white dark:text-white": hovered,
 						})}
-						style={{
-							fontFamily: "JetBrains Mono",
-						}}
+						fontFamilyOverride={store.ui.calendarWidgetFontFamily}
 					>
 						{lStart.hasSame(DateTime.now(), "day") &&
 							lStart > DateTime.now() && (
@@ -95,29 +94,29 @@ const CalendarItem = ({ item }: { item: INativeEvent }) => {
 						<Text className="dark:text-white text-black font-semibold">
 							{lStart.toFormat("HH:mm")}
 						</Text>
-					</Text>
+					</AppText>
 				)}
 			</View>
 		</TouchableWithoutFeedback>
 	);
-};
+});
 
-const RenderItem = ({ item }: any) => {
+const RenderItem = observer(({ item }: any) => {
 	return (
 		<View>
 			<View className="mx-3 p-2 gap-1">
-				<Text className="capitalize text-neutral-400 dark:text-neutral-500 text-sm">
+				<AppText className="capitalize text-neutral-400 dark:text-neutral-500 text-sm">
 					{item.date.toRelativeCalendar({
 						unit: "days",
 					})}
-				</Text>
+				</AppText>
 			</View>
 			{item.data.map((item: INativeEvent) => (
 				<CalendarItem key={item.id} item={item} />
 			))}
 		</View>
 	);
-};
+});
 
 export const FullCalendar: FC = observer(() => {
 	const store = useStore();

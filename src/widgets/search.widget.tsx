@@ -1,6 +1,7 @@
 import { LegendList, type LegendListRef } from "@legendapp/list/react-native";
 import { Icons } from "assets";
 import clsx from "clsx";
+import { AppText } from "components/AppText";
 import Favicon from "components/Favicon";
 import { FileIcon } from "components/FileIcon";
 import { Key } from "components/Key";
@@ -13,7 +14,6 @@ import {
 	Image,
 	Platform,
 	StyleSheet,
-	Text,
 	TouchableOpacity,
 	View,
 } from "react-native";
@@ -33,29 +33,29 @@ function TemporaryResultView({
 			<View className="flex-1 px-4">
 				<View className="flex-row items-center justify-between gap-4">
 					<View className="flex-1">
-						<Text
+						<AppText
 							className={clsx("text-xs uppercase darker-text", {
 								"text-white dark:text-neutral-100": isActive,
 							})}
 						>
 							{result.left.label}
-						</Text>
-						<Text className="text-2xl font-semibold">{result.left.value}</Text>
+						</AppText>
+						<AppText className="text-2xl font-semibold">{result.left.value}</AppText>
 					</View>
-					<Text className="text-lg darker-text">→</Text>
+					<AppText className="text-lg darker-text">→</AppText>
 					<View className="flex-1 items-end">
-						<Text
+						<AppText
 							className={clsx("text-xs uppercase darker-text", {
 								"text-white dark:text-neutral-100": isActive,
 							})}
 						>
 							{result.right.label}
-						</Text>
-						<Text className="text-2xl font-semibold">{result.right.value}</Text>
+						</AppText>
+						<AppText className="text-2xl font-semibold">{result.right.value}</AppText>
 					</View>
 				</View>
 				{!!result.footer && (
-					<Text className="mt-2 text-xs darker-text">{result.footer}</Text>
+					<AppText className="mt-2 text-xs darker-text">{result.footer}</AppText>
 				)}
 			</View>
 		);
@@ -64,28 +64,28 @@ function TemporaryResultView({
 	if (result.kind === "flight") {
 		return (
 			<View className="flex-1 px-4">
-				<Text className="text-xl font-semibold">{result.flight}</Text>
+				<AppText className="text-xl font-semibold">{result.flight}</AppText>
 				<View className="mt-1 flex-row flex-wrap gap-x-3 gap-y-1">
 					{!!result.status && (
-						<Text className="text-sm darker-text">Status: {result.status}</Text>
+						<AppText className="text-sm darker-text">Status: {result.status}</AppText>
 					)}
 					{!!result.departureTime && (
-						<Text className="text-sm darker-text">
+						<AppText className="text-sm darker-text">
 							Departure: {result.departureTime}
-						</Text>
+						</AppText>
 					)}
 					{!!result.arrivalTime && (
-						<Text className="text-sm darker-text">
+						<AppText className="text-sm darker-text">
 							Arrival: {result.arrivalTime}
-						</Text>
+						</AppText>
 					)}
 					{!!result.terminal && (
-						<Text className="text-sm darker-text">
+						<AppText className="text-sm darker-text">
 							Terminal: {result.terminal}
-						</Text>
+						</AppText>
 					)}
 					{!!result.gate && (
-						<Text className="text-sm darker-text">Gate: {result.gate}</Text>
+						<AppText className="text-sm darker-text">Gate: {result.gate}</AppText>
 					)}
 				</View>
 			</View>
@@ -94,11 +94,11 @@ function TemporaryResultView({
 
 	return (
 		<View className={clsx("flex-1 px-4 flex-row items-center")}>
-			<Text className="text-4xl font-semibold flex-1">{result.value}</Text>
+			<AppText className="text-4xl font-semibold flex-1">{result.value}</AppText>
 			{!!result.secondary && (
-				<Text className="text-neutral-600 dark:text-neutral-400">
+				<AppText className="text-neutral-600 dark:text-neutral-400">
 					{result.secondary}
-				</Text>
+				</AppText>
 			)}
 		</View>
 	);
@@ -155,7 +155,7 @@ const ItemRow = observer(({ item, index }: { item: Item; index: number }) => {
 					<FileIcon url={item.url} className={"w-6 h-6"} />
 				)}
 				{item.type !== ItemType.CUSTOM && !!item.icon && (
-					<Text>{item.icon}</Text>
+					<AppText>{item.icon}</AppText>
 				)}
 				{item.type === ItemType.CUSTOM && !!item.icon && (
 					<View className="w-6 h-6 rounded items-center justify-center bg-white dark:bg-black">
@@ -184,64 +184,64 @@ const ItemRow = observer(({ item, index }: { item: Item; index: number }) => {
 
 				{(Platform.OS === "macos" || Platform.OS === "ios") &&
 					!!item.IconComponent && <item.IconComponent />}
-				<Text
+				<AppText
 					numberOfLines={1}
 					className={clsx("ml-3 text max-w-xl", {
 						"text-white": isActive,
 					})}
 				>
 					{displayName}
-				</Text>
+				</AppText>
 
 				<View className="flex-1" />
 
 				{item.type === ItemType.BOOKMARK && (
-					<Text
+					<AppText
 						className={clsx("darker-text text-xs", {
 							"text-white dark:text-neutral-200": isActive,
 						})}
 					>
 						Browser Bookmark
-					</Text>
+					</AppText>
 				)}
 				{item.type === ItemType.USER_SCRIPT && (
-					<Text
+					<AppText
 						className={clsx("darker-text text-xs", {
 							"text-white dark:text-neutral-200": isActive,
 						})}
 					>
 						Script
-					</Text>
+					</AppText>
 				)}
 
 				{item.type === ItemType.CUSTOM && (
-					<Text
+					<AppText
 						className={clsx("darker-text text-xs", {
 							"text-white dark:text-neutral-200": isActive,
 						})}
 					>
 						Custom
-					</Text>
+					</AppText>
 				)}
 
 				{!!item.subName && (
-					<Text
+					<AppText
 						className={clsx("darker-text text-xs", {
 							"text-white dark:text-white": isActive,
 						})}
 					>
 						{item.subName}
-					</Text>
+					</AppText>
 				)}
 
 				{item.type === ItemType.FILE && !!item.url && (
-					<Text
+					<AppText
 						className={clsx("darker-text text-xs", {
 							"text-white dark:text-white": isActive,
 						})}
 					>
 						{item.url.slice(0, 45)}
-					</Text>
+					</AppText>
 				)}
 
 				{!!store.ui.shortcuts[item.id] && (
@@ -250,10 +250,10 @@ const ItemRow = observer(({ item, index }: { item: Item; index: number }) => {
 					</View>
 				)}
 				{item.type === ItemType.BOOKMARK && !!item.bookmarkFolder && (
-					<Text className="flex-row gap-1 items-center">{`${item.bookmarkFolder.substring(
+					<AppText className="flex-row gap-1 items-center">{`${item.bookmarkFolder.substring(
 						0,
 						16,
-					)}${item.bookmarkFolder.length > 16 ? "..." : ""}`}</Text>
+					)}${item.bookmarkFolder.length > 16 ? "..." : ""}`}</AppText>
 				)}
 			</View>
 		</TouchableOpacity>
@@ -263,9 +263,9 @@ const ItemRow = observer(({ item, index }: { item: Item; index: number }) => {
 const EmptyComponent = () => {
 	return (
 		<View className="flex-1 items-center justify-center">
-			<Text className="text-neutral-300 dark:text-neutral-500 text-5xl font-thin">
+			<AppText className="text-neutral-300 dark:text-neutral-500 text-5xl font-thin">
 				[ ]
-			</Text>
+			</AppText>
 		</View>
 	);
 };
@@ -315,53 +315,53 @@ export const SearchWidget: FC = observer(() => {
 					<View className="py-2 px-4 flex-row items-center justify-end gap-1 subBg border-t border-color">
 						{store.ui.currentItem?.type === ItemType.CUSTOM && (
 							<>
-								<Text className="text-xs darker-text mr-1">Edit</Text>
+								<AppText className="text-xs darker-text mr-1">Edit</AppText>
 								<Key symbol={"⌘"} />
 								<Key symbol={"E"} />
 								<View className="mx-2" />
-								<Text className="text-xs darker-text mr-1">Delete</Text>
+								<AppText className="text-xs darker-text mr-1">Delete</AppText>
 								<Key symbol={"⇧"} />
 								<Key symbol={"⌫"} />
 								<View className="mx-2" />
 							</>
 						)}
-						<Text className="text-xs darker-text mr-1">Translate</Text>
+						<AppText className="text-xs darker-text mr-1">Translate</AppText>
 						<Key symbol={"⇧"} />
 						<Key symbol={"⏎"} />
 						{!items.length && (
 							<>
 								<View className="mx-2" />
-								<Text
+								<AppText
 									className={clsx("text-xs darker-text mr-1", {
 										"font-semibold": !items.length,
 									})}
 								>
 									Search
-								</Text>
+								</AppText>
 								<Key symbol={"⌘"} />
 								<Key symbol={"⏎"} />
 							</>
 						)}
 						<View className="mx-2" />
-						<Text
+						<AppText
 							className={clsx("text-xs darker-text mr-1", {
 								"font-semibold": !items.length,
 							})}
 						>
 							Browser Search
-						</Text>
+						</AppText>
 						{!!items.length && <Key symbol={"⌘"} />}
 						<Key symbol={"⏎"} primary={!items.length} />
 						{!!items.length && (
 							<>
 								<View className="mx-2" />
-								<Text
+								<AppText
 									className={clsx("text-xs mr-1", {
 										"font-semibold": !!items.length,
 									})}
 								>
 									Select
-								</Text>
+								</AppText>
 								<Key symbol={"⏎"} primary />
 							</>
 						)}

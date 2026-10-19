@@ -8,20 +8,20 @@ module.exports = {
       10: '10px',
     },
     fontSize: {
-      xxxs: '8px',
-      xxs: '11px',
-      xs: '12px',
-      sm: '13px',
-      base: '16px',
-      lg: '18px',
-      xl: '19px',
-      '2xl': '20px',
-      '3xl': '22px',
-      '4xl': '26px',
-      '5xl': '42px',
-      '6xl': '52px',
-      '7xl': '62px',
-      '8xl': '128px',
+      xxxs: 'var(--font-size-xxxs)',
+      xxs: 'var(--font-size-xxs)',
+      xs: 'var(--font-size-xs)',
+      sm: 'var(--font-size-sm)',
+      base: 'var(--font-size-base)',
+      lg: 'var(--font-size-lg)',
+      xl: 'var(--font-size-xl)',
+      '2xl': 'var(--font-size-2xl)',
+      '3xl': 'var(--font-size-3xl)',
+      '4xl': 'var(--font-size-4xl)',
+      '5xl': 'var(--font-size-5xl)',
+      '6xl': 'var(--font-size-6xl)',
+      '7xl': 'var(--font-size-7xl)',
+      '8xl': 'var(--font-size-8xl)',
     },
     extend: {
       borderRadius: {
@@ -51,7 +51,26 @@ module.exports = {
     },
   },
   plugins: [
-    // Set a default value on the `:root` element
-    ({addBase}) => addBase({':root': {'--color-accent': '255 0 0'}}),
+    // Set default values on the `:root` element
+    ({addBase}) =>
+      addBase({
+        ':root': {
+          '--color-accent': '255 0 0',
+          '--font-size-xxxs': '8px',
+          '--font-size-xxs': '11px',
+          '--font-size-xs': '12px',
+          '--font-size-sm': '13px',
+          '--font-size-base': '16px',
+          '--font-size-lg': '18px',
+          '--font-size-xl': '19px',
+          '--font-size-2xl': '20px',
+          '--font-size-3xl': '22px',
+          '--font-size-4xl': '26px',
+          '--font-size-5xl': '42px',
+          '--font-size-6xl': '52px',
+          '--font-size-7xl': '62px',
+          '--font-size-8xl': '128px',
+        },
+      }),
   ],
 }

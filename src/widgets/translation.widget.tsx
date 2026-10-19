@@ -1,11 +1,12 @@
 import clsx from "clsx";
+import { AppText } from "components/AppText";
 import { MainInput } from "components/MainInput";
 import { useFullSize } from "hooks/useFullSize";
 import { solNative } from "lib/SolNative";
 import { languages } from "lib/languages";
 import { observer } from "mobx-react-lite";
 import { type FC, useEffect } from "react";
-import { type StyleProp, Text, View, type ViewStyle } from "react-native";
+import { type StyleProp, View, type ViewStyle } from "react-native";
 import { useStore } from "store";
 
 interface Props {
@@ -34,7 +35,7 @@ export const TranslationWidget: FC<Props> = observer(({ style }) => {
 
 			{!store.ui.translationResults.length && (
 				<View className="flex-1 p-3 items-center justify-center">
-					<Text className="text-xs darker-text">Translating...</Text>
+					<AppText className="text-xs darker-text">Translating...</AppText>
 				</View>
 			)}
 
@@ -48,12 +49,15 @@ export const TranslationWidget: FC<Props> = observer(({ style }) => {
 							},
 						)}
 					>
-						<Text className="flex-1 text" style={{ fontFamily: "Andale Mono" }}>
+						<AppText
+							className="flex-1 text"
+							fontFamilyOverride={store.ui.translationWidgetFontFamily}
+						>
 							{store.ui.translationResults[0]}
-						</Text>
-						<Text className="absolute bottom-2 right-2 opacity-50">
+						</AppText>
+						<AppText className="absolute bottom-2 right-2 opacity-50">
 							{store.ui.firstTranslationLanguage}
-						</Text>
+						</AppText>
 					</View>
 
 					<View
@@ -64,12 +68,15 @@ export const TranslationWidget: FC<Props> = observer(({ style }) => {
 							},
 						)}
 					>
-						<Text className="flex-1 text" style={{ fontFamily: "Andale Mono" }}>
+						<AppText
+							className="flex-1 text"
+							fontFamilyOverride={store.ui.translationWidgetFontFamily}
+						>
 							{store.ui.translationResults[1]}
-						</Text>
-						<Text className="absolute bottom-2 right-2 opacity-50">
+						</AppText>
+						<AppText className="absolute bottom-2 right-2 opacity-50">
 							{store.ui.secondTranslationLanguage}
-						</Text>
+						</AppText>
 					</View>
 
 					{!!store.ui.thirdTranslationLanguage && (
@@ -81,15 +88,15 @@ export const TranslationWidget: FC<Props> = observer(({ style }) => {
 								},
 							)}
 						>
-							<Text
+							<AppText
 								className="flex-1 text "
-								style={{ fontFamily: "Andale Mono" }}
+								fontFamilyOverride={store.ui.translationWidgetFontFamily}
 							>
 								{store.ui.translationResults[2]}
-							</Text>
-							<Text className="absolute bottom-2 right-2 opacity-50">
+							</AppText>
+							<AppText className="absolute bottom-2 right-2 opacity-50">
 								{store.ui.thirdTranslationLanguage}
-							</Text>
+							</AppText>
 						</View>
 					)}
 				</View>

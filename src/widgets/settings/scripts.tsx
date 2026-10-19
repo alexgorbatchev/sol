@@ -1,8 +1,9 @@
 import { Assets } from "assets";
+import { AppText } from "components/AppText";
 import { solNative } from "lib/SolNative";
 import { observer } from "mobx-react-lite";
 import type { FC } from "react";
-import { Image, ScrollView, Text, View } from "react-native";
+import { Image, ScrollView, View } from "react-native";
 import { useStore } from "store";
 
 export const Scripts: FC = observer(() => {
@@ -23,41 +24,41 @@ export const Scripts: FC = observer(() => {
 					resizeMode="contain"
 				/>
 				<View className="flex-1">
-					<Text className="text-xxs text-neutral-500 dark:text-neutral-400">
+					<AppText className="text-xxs text-neutral-500 dark:text-neutral-400">
 						Scripts are located at{" "}
-						<Text className="font-bold">
+						<AppText className="font-bold">
 							/Users/{username}/.config/sol/scripts
-						</Text>
+						</AppText>
 						.
-					</Text>
-					<Text className="text-xxs text-neutral-500 dark:text-neutral-400 mt-2">
+					</AppText>
+					<AppText className="text-xxs text-neutral-500 dark:text-neutral-400 mt-2">
 						Place your scripts in this folder to have them automatically picked
 						up by Sol.
-					</Text>
-					<Text className="text-xxs text-neutral-500 dark:text-neutral-400 mt-2">
+					</AppText>
+					<AppText className="text-xxs text-neutral-500 dark:text-neutral-400 mt-2">
 						Each script must contain two comments:
-					</Text>
-					<Text className="text-xxs text-neutral-500 dark:text-neutral-400 mt-2">
+					</AppText>
+					<AppText className="text-xxs text-neutral-500 dark:text-neutral-400 mt-2">
 						# name: Script Name
-					</Text>
-					<Text className="text-xxs text-neutral-500 dark:text-neutral-400 mt-2">
+					</AppText>
+					<AppText className="text-xxs text-neutral-500 dark:text-neutral-400 mt-2">
 						# icon: Emoji Icon
-					</Text>
+					</AppText>
 				</View>
 			</View>
 			<View className="p-3 subBg gap-3 rounded-lg border border-lightBorder dark:border-darkBorder">
-				<Text className="text-sm font-semibold mb-2">Detected Scripts:</Text>
+				<AppText className="text-sm font-semibold mb-2">Detected Scripts:</AppText>
 				{store.scripts.scripts.length === 0 ? (
-					<Text className="italic text-neutral-500">No scripts found.</Text>
+					<AppText className="italic text-neutral-500">No scripts found.</AppText>
 				) : (
 					store.scripts.scripts.map((script) => (
 						<View key={script.id} className="mb-2 flex-row items-center">
-							<Text className="mr-2">{script.icon}</Text>
-							<Text className="text-xs mr-2">{script.name}</Text>
+							<AppText className="mr-2">{script.icon}</AppText>
+							<AppText className="text-xs mr-2">{script.name}</AppText>
 							<View className="flex-1" />
-							<Text className="text-xs text-neutral-500">
+							<AppText className="text-xs text-neutral-500">
 								{script.id.replace("script-", "")}
-							</Text>
+							</AppText>
 						</View>
 					))
 				)}

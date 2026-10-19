@@ -135,6 +135,7 @@ const defaultSearchFolders = [
 
 export type UIStore = ReturnType<typeof createUIStore>;
 type SearchEngine = "google" | "bing" | "duckduckgo" | "perplexity" | "custom";
+type FontSizeScale = "small" | "medium" | "large" | "xl";
 
 const itemsThatShouldShowWindow = [
 	"emoji_picker",
@@ -308,6 +309,12 @@ export const createUIStore = (root: IRootStore) => {
 						src.hasDismissedGettingStarted ?? false;
 					store.hyperKeyEnabled = src.hyperKeyEnabled ?? false;
 					store.disabledItemIds = src.disabledItemIds ?? [];
+					store.fontFamily = src.fontFamily ?? null;
+					store.fontSizeScale = src.fontSizeScale ?? "medium";
+					store.translationWidgetFontFamily =
+						src.translationWidgetFontFamily ?? "Andale Mono";
+					store.calendarWidgetFontFamily =
+						src.calendarWidgetFontFamily ?? "JetBrains Mono";
 
 					// If JSON had portable data, user completed onboarding
 					if (hasPortableData) {
@@ -398,6 +405,15 @@ export const createUIStore = (root: IRootStore) => {
 					store.customItems = jsonConfig.customItems;
 				if (jsonConfig.disabledItemIds !== undefined)
 					store.disabledItemIds = jsonConfig.disabledItemIds;
+				if (jsonConfig.fontFamily !== undefined)
+					store.fontFamily = jsonConfig.fontFamily;
+				if (jsonConfig.fontSizeScale !== undefined)
+					store.fontSizeScale = jsonConfig.fontSizeScale;
+				if (jsonConfig.translationWidgetFontFamily !== undefined)
+					store.translationWidgetFontFamily =
+						jsonConfig.translationWidgetFontFamily;
+				if (jsonConfig.calendarWidgetFontFamily !== undefined)
+					store.calendarWidgetFontFamily = jsonConfig.calendarWidgetFontFamily;
 			});
 			// Re-apply native side effects
 			solNative.setLaunchAtLogin(store.launchAtLogin);
@@ -427,6 +443,10 @@ export const createUIStore = (root: IRootStore) => {
 		onboardingStep: "v1_start" as OnboardingStep,
 		searchEngine: "google" as SearchEngine,
 		customSearchUrl: "https://google.com/search?q=%s" as string,
+		fontFamily: null as string | null,
+		fontSizeScale: "medium" as FontSizeScale,
+		translationWidgetFontFamily: "Andale Mono" as string | null,
+		calendarWidgetFontFamily: "JetBrains Mono" as string | null,
 		globalShortcut: "option" as "command" | "option" | "control",
 		scratchpadShortcut: "command" as "command" | "option" | "none",
 		clipboardManagerShortcut: "shift" as "shift" | "option" | "none",
@@ -1145,6 +1165,22 @@ export const createUIStore = (root: IRootStore) => {
 
 		setCustomSearchUrl: (url: string) => {
 			store.customSearchUrl = url;
+		},
+
+		setFontFamily: (fontFamily: string | null) => {
+			store.fontFamily = fontFamily;
+		},
+
+		setFontSizeScale: (fontSizeScale: FontSizeScale) => {
+			store.fontSizeScale = fontSizeScale;
+		},
+
+		setTranslationWidgetFontFamily: (fontFamily: string | null) => {
+			store.translationWidgetFontFamily = fontFamily;
+		},
+
+		setCalendarWidgetFontFamily: (fontFamily: string | null) => {
+			store.calendarWidgetFontFamily = fontFamily;
 		},
 
 		onHotKey: async ({ id }: { id: string }) => {

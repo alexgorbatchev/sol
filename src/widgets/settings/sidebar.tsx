@@ -58,6 +58,12 @@ export const Sidebar = ({
 				onPress={() => setSelected("CALENDARS")}
 				title="Calendars"
 			/>
+			<SelectableButton
+				icon={Assets.display}
+				selected={selected === "APPEARANCE"}
+				onPress={() => setSelected("APPEARANCE")}
+				title="Appearance"
+			/>
 		</View>
 	);
 };

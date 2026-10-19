@@ -13,6 +13,11 @@ Sol is an open source app launcher, focused on ease of use and speed. It has min
 
 [Visit official site](https://sol.ospfranco.com)
 
+> **This is a fork of [ospfranco/sol](https://github.com/ospfranco/sol).**
+> Differences from upstream:
+> - Configurable font family and size (system fonts only), with independent per-widget overrides for the Translation and Calendar widgets
+> - Distributed via this fork's own GitHub releases (`.dmg`), not the upstream Homebrew cask
+
 ## Download
 
 Install via brew

@@ -1,11 +1,12 @@
 import { LegendList, type LegendListRef } from "@legendapp/list/react-native";
 import clsx from "clsx";
+import { AppText } from "components/AppText";
 import { Key } from "components/Key";
 import { MainInput } from "components/MainInput";
 import { observer } from "mobx-react-lite";
 import prettyBytes from "pretty-bytes";
 import { type FC, useEffect, useRef } from "react";
-import { Text, View } from "react-native";
+import { View } from "react-native";
 import { useStore } from "store";
 import type { Process } from "stores/processes.store";
 
@@ -26,27 +27,27 @@ const RenderItem = observer(({ item, index }: any) => {
                 })}>
                 {process.pid}
               </Text> */}
-			<Text
+			<AppText
 				className={clsx("text-sm flex-1 text px-4 py-2", {
 					"text-white dark:text-white": isActive,
 				})}
 			>
 				{process.processName}
-			</Text>
-			<Text
+			</AppText>
+			<AppText
 				className={clsx("text-sm w-28 text px-4 py-2", {
 					"text-white dark:text-white": isActive,
 				})}
 			>
 				{prettyBytes(process.mem * 1024)}
-			</Text>
-			<Text
+			</AppText>
+			<AppText
 				className={clsx("text-sm w-28 text px-4 py-2", {
 					"text-white dark:text-white": isActive,
 				})}
 			>
 				{Math.round(process.cpu)}%
-			</Text>
+			</AppText>
 		</View>
 	);
 });
@@ -88,19 +89,19 @@ export const ProcessesWidget: FC = observer(() => {
 				ref={listRef}
 				ListEmptyComponent={
 					<View className="flex-1 justify-center items-center">
-						<Text className="dark:text-neutral-700 text-sm text-neutral-500">
+						<AppText className="dark:text-neutral-700 text-sm text-neutral-500">
 							No items
-						</Text>
+						</AppText>
 					</View>
 				}
 				keyExtractor={(_, index) => index.toString()}
 				ListHeaderComponent={() => {
 					return (
 						<View className="flex-row px-4 py-2 border-b border-color mb-2">
-							{/* <Text className="w-28 font-semibold px-4">ID</Text> */}
-							<Text className="flex-1 font-semibold px-4">Process Name</Text>
-							<Text className="w-28 font-semibold px-4">Memory</Text>
-							<Text className="w-28 font-semibold px-4">CPU</Text>
+							{/* <AppText className="w-28 font-semibold px-4">ID</AppText> */}
+							<AppText className="flex-1 font-semibold px-4">Process Name</AppText>
+							<AppText className="w-28 font-semibold px-4">Memory</AppText>
+							<AppText className="w-28 font-semibold px-4">CPU</AppText>
 						</View>
 					);
 				}}
@@ -108,7 +109,7 @@ export const ProcessesWidget: FC = observer(() => {
 			/>
 
 			<View className="py-2 px-4 flex-row items-center justify-end gap-1 subBg">
-				<Text className="text-sm mr-2">Kill process</Text>
+				<AppText className="text-sm mr-2">Kill process</AppText>
 				<Key symbol={"⏎"} primary />
 			</View>
 		</View>

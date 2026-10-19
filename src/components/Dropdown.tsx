@@ -1,10 +1,10 @@
 import { Assets } from "assets";
 import clsx from "clsx";
+import { AppText } from "components/AppText";
 import { useBoolean } from "hooks";
 import {
 	Image,
 	ScrollView,
-	Text,
 	TouchableOpacity,
 	useColorScheme,
 	View,
@@ -109,9 +109,9 @@ export const Dropdown = ({
 				)}
 				style={style}
 			>
-				<Text className="flex-1 text-sm ml-2">
+				<AppText className="flex-1 text-sm ml-2">
 					{options.find((o) => o.value === value)?.label ?? ""}
-				</Text>
+				</AppText>
 				<Image
 					source={isOpen ? Assets.ChevronUp : Assets.ChevronDown}
 					className="h-4 w-4 mr-2"

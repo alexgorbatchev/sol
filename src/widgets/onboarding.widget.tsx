@@ -1,11 +1,12 @@
 import { Assets } from "assets";
 import clsx from "clsx";
+import { AppText } from "components/AppText";
 import { Fade } from "components/Fade";
 import { Key } from "components/Key";
 import { useFullSize } from "hooks/useFullSize";
 import { observer } from "mobx-react-lite";
 import { type FC, useEffect, useState } from "react";
-import { Image, Text, View, type ViewStyle } from "react-native";
+import { Image, View, type ViewStyle } from "react-native";
 import { useStore } from "store";
 import { Widget } from "stores/ui.store";
 
@@ -17,54 +18,54 @@ interface Props {
 const SHORTCUTS = [
 	{
 		label: ({ style }: { style?: any; className: string }) => (
-			<Text style={style}>
-				<Text className="font-bold text-base" style={style}>
+			<AppText style={style}>
+				<AppText className="font-bold text-base" style={style}>
 					⌥
-				</Text>{" "}
+				</AppText>{" "}
 				then{" "}
-				<Text className="font-bold" style={style}>
+				<AppText className="font-bold" style={style}>
 					Space
-				</Text>
-			</Text>
+				</AppText>
+			</AppText>
 		),
 	},
 	{
 		label: ({ style }: { style?: any; className: string }) => (
-			<Text style={style}>
-				<Text className="font-bold text-base" style={style}>
+			<AppText style={style}>
+				<AppText className="font-bold text-base" style={style}>
 					⌃
-				</Text>{" "}
+				</AppText>{" "}
 				then{" "}
-				<Text className="font-bold" style={style}>
+				<AppText className="font-bold" style={style}>
 					Space
-				</Text>
-			</Text>
+				</AppText>
+			</AppText>
 		),
 	},
 	{
 		label: ({ style }: { style?: any; className: string }) => (
-			<Text style={style}>
-				<Text className="font-bold text-base" style={style}>
+			<AppText style={style}>
+				<AppText className="font-bold text-base" style={style}>
 					⌘
-				</Text>{" "}
+				</AppText>{" "}
 				then{" "}
-				<Text className="font-bold" style={style}>
+				<AppText className="font-bold" style={style}>
 					Space
-				</Text>
-			</Text>
+				</AppText>
+			</AppText>
 		),
 		subLabel: () => {
 			return (
 				<View className="w-96 absolute bottom-[-90]">
-					<Text className="text-xs text-neutral-500 dark:text-neutral-400 mt-8 text-center">
+					<AppText className="text-xs text-neutral-500 dark:text-neutral-400 mt-8 text-center">
 						Unbind the Spotlight shortcut via
-					</Text>
-					<Text className="text-xs text-neutral-500 dark:text-neutral-200 mt-2 text-center">
+					</AppText>
+					<AppText className="text-xs text-neutral-500 dark:text-neutral-200 mt-2 text-center">
 						System Settings → Keyboard Shortcuts → Spotlight
-					</Text>
-					<Text className="text-xs text-neutral-500 dark:text-neutral-400 mt-2 text-center">
+					</AppText>
+					<AppText className="text-xs text-neutral-500 dark:text-neutral-400 mt-2 text-center">
 						Open this panel again with ⌘ then Space
-					</Text>
+					</AppText>
 				</View>
 			);
 		},
@@ -107,12 +108,12 @@ export const OnboardingWidget: FC<Props> = observer(({ style }) => {
 						/>
 					</View>
 
-					<Text className="mt-6 text">Welcome to your new launcher</Text>
-					<Text className="mt-2 darker-text">Press return to continue</Text>
+					<AppText className="mt-6 text">Welcome to your new launcher</AppText>
+					<AppText className="mt-2 darker-text">Press return to continue</AppText>
 
 					<View className="flex-1" />
 					<View className="w-full flex-row items-center justify-end subBg px-3 py-2 gap-1">
-						<Text className="text-sm">Continue</Text>
+						<AppText className="text-sm">Continue</AppText>
 						<Key symbol="⏎" className="mx-2" />
 					</View>
 				</Fade>
@@ -121,9 +122,9 @@ export const OnboardingWidget: FC<Props> = observer(({ style }) => {
 			{onboardingStep === "v1_shortcut" && (
 				<Fade visible={visible} className="items-center flex-1" duration={250}>
 					<View className="flex-1 justify-center relative">
-						<Text className="text-neutral-500 dark:text-neutral-400 mb-4 self-center">
+						<AppText className="text-neutral-500 dark:text-neutral-400 mb-4 self-center">
 							Pick a global shortcut
-						</Text>
+						</AppText>
 
 						{SHORTCUTS.map((item, index) => {
 							const Label = item.label;
@@ -152,11 +153,11 @@ export const OnboardingWidget: FC<Props> = observer(({ style }) => {
 					</View>
 
 					<View className="w-full flex-row items-center justify-end subBg px-3 py-2 gap-1">
-						<Text className="text-sm darker-text">Open System Settings</Text>
+						<AppText className="text-sm darker-text">Open System Settings</AppText>
 						<Key symbol="⇧" className="mx-2" />
 						<Key symbol="⏎" className="mx-2" />
 						<View className="mx-2" />
-						<Text className="text-sm darker-text">Select</Text>
+						<AppText className="text-sm darker-text">Select</AppText>
 						<Key symbol="⏎" className="mx-2" />
 					</View>
 				</Fade>
@@ -166,12 +167,12 @@ export const OnboardingWidget: FC<Props> = observer(({ style }) => {
 				<Fade visible={visible} className="items-center flex-1" duration={250}>
 					<View className="flex-1" />
 					<View className="flex-1 justify-center items-center">
-						<Text className="darker-text">
+						<AppText className="darker-text">
 							Here are some shortcuts to get you started
-						</Text>
+						</AppText>
 
 						<View className="flex-row gap-2 mt-10 items-center">
-							<Text className="flex-1 text-right text">Clipboard Manager</Text>
+							<AppText className="flex-1 text-right text">Clipboard Manager</AppText>
 							<View className="flex-1 flex-row items-center gap-1">
 								<Key symbol="⌘" className="ml-2" />
 								<Key symbol="⇧" className="ml-1" />
@@ -180,7 +181,7 @@ export const OnboardingWidget: FC<Props> = observer(({ style }) => {
 						</View>
 
 						<View className="flex-row gap-2 mt-4 items-center">
-							<Text className="flex-1 text-right text">Emoji Picker</Text>
+							<AppText className="flex-1 text-right text">Emoji Picker</AppText>
 							<View className="flex-1 flex-row items-center gap-1">
 								<Key symbol="⌘" className="ml-2" />
 								<Key symbol="⌃" className="ml-1" />
@@ -189,7 +190,7 @@ export const OnboardingWidget: FC<Props> = observer(({ style }) => {
 						</View>
 
 						<View className="flex-row gap-2 mt-4 items-center">
-							<Text className="flex-1 text-right text">Note Scratchpad</Text>
+							<AppText className="flex-1 text-right text">Note Scratchpad</AppText>
 							<View className="flex-1 flex-row items-center gap-1">
 								<Key symbol="⌘" className="ml-2" />
 								<Key symbol="⇧" className="ml-1" />
@@ -198,9 +199,9 @@ export const OnboardingWidget: FC<Props> = observer(({ style }) => {
 						</View>
 
 						<View className="flex-row gap-2 mt-4 items-center">
-							<Text className="flex-1 text-right text">
+							<AppText className="flex-1 text-right text">
 								Fullscreen front-most window
-							</Text>
+							</AppText>
 							<View className="flex-1 flex-row items-center gap-1">
 								<Key symbol="^" className="ml-2" />
 								<Key symbol="⌥" className="ml-1" />
@@ -209,9 +210,9 @@ export const OnboardingWidget: FC<Props> = observer(({ style }) => {
 						</View>
 
 						<View className="flex-row gap-2 mt-4 items-center">
-							<Text className="flex-1 text-right text">
+							<AppText className="flex-1 text-right text">
 								Resize front-most window to the right
-							</Text>
+							</AppText>
 							<View className="flex-1 flex-row items-center gap-1">
 								<Key symbol="^" className="ml-2" />
 								<Key symbol="⌥" className="ml-1" />
@@ -220,9 +221,9 @@ export const OnboardingWidget: FC<Props> = observer(({ style }) => {
 						</View>
 
 						<View className="flex-row gap-2 mt-4 items-center">
-							<Text className="flex-1 text-right text">
+							<AppText className="flex-1 text-right text">
 								Resize front-most window to the left
-							</Text>
+							</AppText>
 							<View className="flex-1 flex-row items-center gap-1">
 								<Key symbol="^" className="ml-2" />
 								<Key symbol="⌥" className="ml-1" />
@@ -233,7 +234,7 @@ export const OnboardingWidget: FC<Props> = observer(({ style }) => {
 					<View className="flex-1" />
 
 					<View className="w-full flex-row items-center justify-end subBg px-3 py-2 gap-1">
-						<Text className="text-sm">Continue</Text>
+						<AppText className="text-sm">Continue</AppText>
 						<Key symbol="⏎" className="mx-2" />
 					</View>
 				</Fade>

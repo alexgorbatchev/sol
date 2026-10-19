@@ -1,6 +1,7 @@
 import clsx from 'clsx'
+import {AppText} from 'components/AppText'
 import React, {FC} from 'react'
-import {Text, TouchableOpacity, View} from 'react-native'
+import {TouchableOpacity, View} from 'react-native'
 
 interface Props {
   label: string
@@ -31,12 +32,12 @@ export const MyRadioButton: FC<Props> = ({
         )}>
         {selected && <View className="rounded-full bg-white w-[6px] h-[6px]" />}
       </View>
-      <Text
+      <AppText
         className={clsx({
           'opacity-90': !selected,
         })}>
         {label}
-      </Text>
+      </AppText>
     </TouchableOpacity>
   )
 }

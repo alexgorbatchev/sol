@@ -1,11 +1,12 @@
 import clsx from 'clsx'
+import {AppText} from 'components/AppText'
 import {MainInput} from 'components/MainInput'
 import {solNative} from 'lib/SolNative'
 import {observer} from 'mobx-react-lite'
 import type {FC} from 'react'
 import {useEffect, useRef} from 'react'
 import type {ViewStyle} from 'react-native'
-import {Text, View, TouchableOpacity} from 'react-native'
+import {View, TouchableOpacity} from 'react-native'
 import {useStore} from 'store'
 import type {Emoji} from 'stores/emoji.store'
 import {EMOJI_ROW_SIZE} from 'stores/emoji.store'
@@ -43,7 +44,7 @@ const EmojiRow = observer(
             },
           )}
           key={`${i}_${rowIndex}`}>
-          <Text className="text-5xl">{emoji.emoji}</Text>
+          <AppText className="text-5xl">{emoji.emoji}</AppText>
         </TouchableOpacity>,
       )
     }
@@ -69,9 +70,9 @@ const EmojiRow = observer(
 const EmptyList = () => {
   return (
     <View className="flex-1 justify-center items-center">
-      <Text className="dark:text-gray-400 text-gray-500 text-sm">
+      <AppText className="dark:text-gray-400 text-gray-500 text-sm">
         No emoji found
-      </Text>
+      </AppText>
     </View>
   )
 }
