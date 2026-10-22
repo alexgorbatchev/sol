@@ -28,6 +28,7 @@ export const ScratchpadWidget: FC = observer(() => {
 				placeholderTextColor={colors.neutral[400]}
 				placeholder="Write something..."
 				className="flex-1 p-4 -mt-8"
+				style={store.ui.fontFamily ? { fontFamily: store.ui.fontFamily } : null}
 				multiline
 			/>
 		</View>

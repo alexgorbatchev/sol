@@ -14,6 +14,7 @@ import {
 import { SelectableButton } from "./SelectableButton";
 import { useState, useMemo } from "react";
 import MiniSearch from "minisearch";
+import { useStore } from "store";
 
 interface Props<T> {
 	value: T;
@@ -34,6 +35,7 @@ export const Dropdown = ({
 	onValueChange,
 	upward = false,
 }: Props<string | number>) => {
+	const store = useStore();
 	const [isOpen, open, close] = useBoolean();
 	const [isHovered, hoverOn, hoverOff] = useBoolean();
 	const colorScheme = useColorScheme();
@@ -133,6 +135,7 @@ export const Dropdown = ({
 				>
 					<TextInput
 						className="px-3 py-2 text-sm border-b border-neutral-300 dark:border-neutral-700 dark:text-white"
+						style={store.ui.fontFamily ? { fontFamily: store.ui.fontFamily } : null}
 						placeholder="Search..."
 						placeholderTextColor={colorScheme === "dark" ? "#777" : "#999"}
 						value={searchQuery}

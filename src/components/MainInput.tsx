@@ -63,6 +63,7 @@ export const MainInput = observer<Props>(
 						"text-white": isDarkMode,
 						"text-black": !isDarkMode,
 					})}
+					style={store.ui.fontFamily ? { fontFamily: store.ui.fontFamily } : null}
 					placeholder={placeholder}
 				/>
 				{__DEV__ && (
