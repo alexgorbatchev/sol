@@ -53,6 +53,10 @@ pods:
 typecheck:
     tsc --noEmit
 
+# Run the Bun test suite
+test:
+    bun test src
+
 # Show a Sol toast through the sol:// URL scheme
 toast text variant="none" timeout="4" bundle_id=debug_bundle_id:
     open -g -b {{ bundle_id }} "sol://toast?text={{ encode_uri_component(text) }}&variant={{ encode_uri_component(variant) }}&timeout={{ encode_uri_component(timeout) }}"

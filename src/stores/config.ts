@@ -28,6 +28,8 @@ export const PORTABLE_KEYS = [
 	"fontSizeScale",
 	"translationWidgetFontFamily",
 	"calendarWidgetFontFamily",
+	"toastCornerRadius",
+	"isToastShadowEnabled",
 ] as const;
 
 export const RUNTIME_CONFIG_KEYS = [

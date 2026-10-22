@@ -803,7 +803,7 @@ export function createBaseItems(store: IRootStore) {
 		});
 
 		items.push({
-			id: "sucess_toast",
+			id: "success_toast",
 			icon: "🍞",
 			name: "Success toast",
 			type: ItemType.CONFIGURATION,

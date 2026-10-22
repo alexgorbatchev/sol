@@ -31,6 +31,7 @@ enum ToastVariant {
 class ToastView: NSView {
   var text: String
   var variant: ToastVariant
+  var font: NSFont
   var image: NSImage?
 
   var textLabel: NSTextField!
@@ -40,10 +41,12 @@ class ToastView: NSView {
   var dismissCallback: (() -> Void)?
 
   init(
-    text: String, variant: ToastVariant, image: NSImage? = nil, dismissCallback: (() -> Void)? = nil
+    text: String, variant: ToastVariant, font: NSFont, image: NSImage? = nil,
+    dismissCallback: (() -> Void)? = nil
   ) {
     self.text = text
     self.variant = variant
+    self.font = font
     self.image = image
     self.dismissCallback = dismissCallback
     super.init(frame: .zero)
@@ -83,6 +86,7 @@ class ToastView: NSView {
 
     // Text Label
     textLabel = NSTextField(labelWithString: text)
+    textLabel.font = font
     textLabel.alignment = .center
     textLabel.lineBreakMode = .byWordWrapping
     textLabel.isEditable = false

@@ -2,6 +2,8 @@ import * as Sentry from "@sentry/react-native";
 import { Assets } from "assets";
 import { Parser } from "expr-eval";
 import { CONSTANTS } from "lib/constants";
+import type { FontSizeScale } from "lib/fontSizeScale";
+import { getToastAppearance } from "lib/getToastAppearance";
 import { solNative } from "lib/SolNative";
 import {
 	defaultShortcuts,
@@ -49,6 +51,7 @@ import {
 } from "./ui.store.helpers";
 
 const exprParser = new Parser();
+const DEFAULT_TOAST_CORNER_RADIUS = 16;
 
 let onShowListener: EmitterSubscription | undefined;
 let onHideListener: EmitterSubscription | undefined;
@@ -58,6 +61,7 @@ let onAppsChangedListener: EmitterSubscription | undefined;
 let appareanceListener: NativeEventSubscription | undefined;
 let bookmarksDisposer: IReactionDisposer | undefined;
 let configDisposer: IReactionDisposer | undefined;
+let toastAppearanceDisposer: IReactionDisposer | undefined;
 
 export enum Widget {
 	ONBOARDING = "ONBOARDING",
@@ -135,7 +139,6 @@ const defaultSearchFolders = [
 
 export type UIStore = ReturnType<typeof createUIStore>;
 type SearchEngine = "google" | "bing" | "duckduckgo" | "perplexity" | "custom";
-type FontSizeScale = "small" | "medium" | "large" | "xl";
 
 const itemsThatShouldShowWindow = [
 	"emoji_picker",
@@ -315,6 +318,8 @@ export const createUIStore = (root: IRootStore) => {
 						src.translationWidgetFontFamily ?? "Andale Mono";
 					store.calendarWidgetFontFamily =
 						src.calendarWidgetFontFamily ?? "JetBrains Mono";
+					store.toastCornerRadius = src.toastCornerRadius ?? DEFAULT_TOAST_CORNER_RADIUS;
+					store.isToastShadowEnabled = src.isToastShadowEnabled ?? true;
 
 					// If JSON had portable data, user completed onboarding
 					if (hasPortableData) {
@@ -414,6 +419,10 @@ export const createUIStore = (root: IRootStore) => {
 						jsonConfig.translationWidgetFontFamily;
 				if (jsonConfig.calendarWidgetFontFamily !== undefined)
 					store.calendarWidgetFontFamily = jsonConfig.calendarWidgetFontFamily;
+				if (jsonConfig.toastCornerRadius !== undefined)
+					store.toastCornerRadius = jsonConfig.toastCornerRadius;
+				if (jsonConfig.isToastShadowEnabled !== undefined)
+					store.isToastShadowEnabled = jsonConfig.isToastShadowEnabled;
 			});
 			// Re-apply native side effects
 			solNative.setLaunchAtLogin(store.launchAtLogin);
@@ -447,6 +456,8 @@ export const createUIStore = (root: IRootStore) => {
 		fontSizeScale: "medium" as FontSizeScale,
 		translationWidgetFontFamily: "Andale Mono" as string | null,
 		calendarWidgetFontFamily: "JetBrains Mono" as string | null,
+		toastCornerRadius: DEFAULT_TOAST_CORNER_RADIUS,
+		isToastShadowEnabled: true,
 		globalShortcut: "option" as "command" | "option" | "control",
 		scratchpadShortcut: "command" as "command" | "option" | "none",
 		clipboardManagerShortcut: "shift" as "shift" | "option" | "none",
@@ -937,6 +948,7 @@ export const createUIStore = (root: IRootStore) => {
 			appareanceListener?.remove();
 			bookmarksDisposer?.();
 			configDisposer?.();
+			toastAppearanceDisposer?.();
 		},
 		getCalendarAccess: () => {
 			store.calendarAuthorizationStatus =
@@ -1183,6 +1195,14 @@ export const createUIStore = (root: IRootStore) => {
 			store.calendarWidgetFontFamily = fontFamily;
 		},
 
+		setToastCornerRadius: (cornerRadius: number) => {
+			store.toastCornerRadius = cornerRadius;
+		},
+
+		setIsToastShadowEnabled: (isEnabled: boolean) => {
+			store.isToastShadowEnabled = isEnabled;
+		},
+
 		onHotKey: async ({ id }: { id: string }) => {
 			const item = [
 				...store.apps,
@@ -1357,6 +1377,9 @@ export const createUIStore = (root: IRootStore) => {
 		configDisposer = autorun(() => {
 			getPersistedUISnapshot();
 			persistToJson();
+		});
+		toastAppearanceDisposer = autorun(() => {
+			solNative.setToastAppearance(getToastAppearance(store));
 		});
 		store.getCalendarAccess();
 		store.getAccessibilityStatus();

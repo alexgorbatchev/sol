@@ -1,4 +1,7 @@
 import { NativeEventEmitter, NativeModules } from "react-native";
+import type { IToastAppearance } from "./getToastAppearance";
+
+export type ToastVariant = "success" | "error" | "none";
 
 class SolNative extends NativeEventEmitter {
 	openFile: (path: string) => void;
@@ -74,11 +77,8 @@ class SolNative extends NativeEventEmitter {
 	securelyStore: (key: string, value: string) => Promise<void>;
 	securelyRetrieve: (key: string) => Promise<string | null>;
 	executeBashScript: (script: string) => Promise<void>;
-	showToast: (
-		text: string,
-		variant: "success" | "error",
-		timeout?: number,
-	) => Promise<void>;
+	showToast: (text: string, variant?: ToastVariant, timeout?: number) => void;
+	setToastAppearance: (appearance: IToastAppearance) => void;
 	ls: typeof global.__SolProxy.ls;
 	exists: typeof global.__SolProxy.exists;
 	readFile: typeof global.__SolProxy.readFile;
@@ -191,8 +191,9 @@ class SolNative extends NativeEventEmitter {
 		this.securelyRetrieve = module.securelyRetrieve;
 		this.securelyStore = module.securelyStore;
 
-		this.showToast = (text: string, variant = "success", timeout = 4) =>
+		this.showToast = (text, variant = "success", timeout = 4) =>
 			module.showToast(text, variant, timeout);
+		this.setToastAppearance = module.setToastAppearance;
 
 		this.ls = global.__SolProxy.ls;
 		this.exists = global.__SolProxy.exists;

@@ -26,3 +26,5 @@ export const FONT_SIZE_SCALE_FACTORS = {
 	large: 1.15,
 	xl: 1.3,
 } as const;
+
+export type FontSizeScale = keyof typeof FONT_SIZE_SCALE_FACTORS;

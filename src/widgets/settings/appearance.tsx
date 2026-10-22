@@ -1,5 +1,6 @@
 import { AppText } from "components/AppText";
 import { Dropdown } from "components/Dropdown";
+import { MySwitch } from "components/MySwitch";
 import { solNative } from "lib/SolNative";
 import { observer } from "mobx-react-lite";
 import { useEffect, useState } from "react";
@@ -8,6 +9,7 @@ import { useStore } from "store";
 
 const USE_SYSTEM_DEFAULT = "__system_default__";
 const USE_APP_FONT = "__use_app_font__";
+const TOAST_CORNER_RADIUS_OPTIONS = [0, 4, 8, 12, 16, 20, 24];
 
 export const Appearance = observer(() => {
 	const store = useStore();
@@ -34,7 +36,7 @@ export const Appearance = observer(() => {
 			className="flex-1"
 			contentContainerClassName="p-5 gap-2"
 		>
-			<View className="z-20 p-3 subBg gap-3 rounded-lg border border-lightBorder dark:border-darkBorder">
+			<View className="z-30 p-3 subBg gap-3 rounded-lg border border-lightBorder dark:border-darkBorder">
 				<View className="flex-row items-center z-30">
 					<AppText className="flex-1 text-sm">Font</AppText>
 					<Dropdown
@@ -61,6 +63,34 @@ export const Appearance = observer(() => {
 							{ label: "Large", value: "large" as const },
 							{ label: "Extra Large", value: "xl" as const },
 						]}
+					/>
+				</View>
+			</View>
+
+			<View className="z-20 p-3 subBg gap-3 rounded-lg border border-lightBorder dark:border-darkBorder">
+				<AppText className="text-sm text">Toasts</AppText>
+				<View className="flex-row items-center z-20">
+					<AppText className="flex-1 text-sm">Corner Radius</AppText>
+					<Dropdown
+						className="w-64"
+						value={store.ui.toastCornerRadius}
+						onValueChange={(v) => {
+							if (typeof v === "number") {
+								store.ui.setToastCornerRadius(v);
+							}
+						}}
+						options={TOAST_CORNER_RADIUS_OPTIONS.map((radius) => ({
+							label: radius === 0 ? "Square" : `${radius}pt`,
+							value: radius,
+						}))}
+					/>
+				</View>
+				<View className="border-t border-lightBorder dark:border-darkBorder" />
+				<View className="flex-row items-center">
+					<AppText className="flex-1 text-sm">Shadow</AppText>
+					<MySwitch
+						value={store.ui.isToastShadowEnabled}
+						onValueChange={store.ui.setIsToastShadowEnabled}
 					/>
 				</View>
 			</View>

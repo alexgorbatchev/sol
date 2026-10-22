@@ -375,6 +375,13 @@ class SolNative: RCTEventEmitter {
     }
   }
 
+  @objc func setToastAppearance(_ appearance: NSDictionary) {
+    let toastAppearance = ToastAppearance(appearance)
+    DispatchQueue.main.async {
+      ToastManager.shared.appearance = toastAppearance
+    }
+  }
+
   @objc func useBackgroundOverlay(_ v: Bool) {
     //    appDelegate?.useBackgroundOverlay = v
   }
