@@ -23,7 +23,7 @@ enum ToastVariant {
     case .error:
       return NSColor.red
     case .none:
-      return .clear
+      return NSColor.systemGray
     }
   }
 }
