@@ -20,14 +20,16 @@ export const FONT_SIZE_BASE_PX = {
 
 export type FontSizeStep = keyof typeof FONT_SIZE_BASE_PX;
 
+export const FONT_SIZE_SCALES = ["small", "medium", "large", "xl"] as const;
+
+export type FontSizeScale = (typeof FONT_SIZE_SCALES)[number];
+
 export const FONT_SIZE_SCALE_FACTORS = {
 	small: 0.85,
 	medium: 1,
 	large: 1.15,
 	xl: 1.3,
-} as const;
-
-export type FontSizeScale = keyof typeof FONT_SIZE_SCALE_FACTORS;
+} as const satisfies Record<FontSizeScale, number>;
 
 // `--font-size-<step>` CSS variables consumed by the `text-*` utilities in `tailwind.config.js`.
 export function getFontSizeVariables(

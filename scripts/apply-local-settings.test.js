@@ -18,7 +18,11 @@ test("overrides config.json values with the local settings and keeps every other
 test("rejects keys that Sol does not read from config.json", () => {
 	expect(() =>
 		mergeLocalSettings({}, { toastCornerRadus: 4, frequencies: {} }),
-	).toThrow(
-		"Unknown settings in sol.local.json: toastCornerRadus, frequencies",
-	);
+	).toThrow(/^Invalid sol\.local\.json:\n.*"toastCornerRadus", "frequencies"/s);
+});
+
+test("rejects values of the wrong type", () => {
+	expect(() =>
+		mergeLocalSettings({}, { fontSizeScale: "huge", toastCornerRadius: "4" }),
+	).toThrow(/^Invalid sol\.local\.json:\n.*fontSizeScale.*toastCornerRadius/s);
 });

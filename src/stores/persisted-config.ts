@@ -1,3 +1,4 @@
+import { solNative } from "../lib/SolNative";
 import {
 	readJsonConfig,
 	readJsonRuntimeState,
@@ -12,6 +13,7 @@ import {
 	UI_PERSISTED_KEYS,
 	type UIPersistedKey,
 } from "./configKeys";
+import { validatePortableSettings } from "./configSchema";
 
 export type PersistedStoreKey = "calendar" | "clipboard" | "emoji";
 
@@ -63,6 +65,25 @@ const pickKeys = <TKeys extends readonly string[]>(
 
 const pickPortableState = (config: PersistedConfig): PortableConfigState => {
 	return pickKeys(config, PORTABLE_KEYS);
+};
+
+// config.json is hand-editable, so invalid values are dropped (falling back to
+// defaults) and reported instead of being loaded into the store.
+const pickValidatedPortableState = (
+	config: PersistedConfig,
+): PortableConfigState => {
+	const { settings, invalidKeys, messages } = validatePortableSettings(config);
+	if (invalidKeys.length > 0) {
+		console.warn(
+			`Ignoring invalid config.json settings:\n${messages.join("\n")}`,
+		);
+		solNative.showToast(
+			`config.json: invalid ${invalidKeys.join(", ")}; using defaults`,
+			"error",
+			6,
+		);
+	}
+	return settings;
 };
 
 const pickRuntimeConfigState = (state: PersistedConfig): RuntimeConfigState => {
@@ -120,7 +141,7 @@ const pickUiState = (
 ): UIPersistedState => {
 	const uiState: UIPersistedState = {};
 
-	Object.assign(uiState, pickPortableState(config));
+	Object.assign(uiState, pickValidatedPortableState(config));
 	Object.assign(uiState, pickRuntimeConfigState(runtimeState));
 
 	for (const key of UI_PERSISTED_KEYS) {

@@ -30,6 +30,7 @@ import {
 import RNRestart from "react-native-restart-newarch";
 import type { IRootStore } from "store";
 import { PORTABLE_KEYS, UI_PERSISTED_KEYS } from "./configKeys";
+import { type PortableSettings, ScratchPadColor } from "./configSchema";
 import { createBaseItems } from "./items";
 import {
 	readPersistedUIState,
@@ -89,12 +90,6 @@ export enum ItemType {
 	PREFERENCE_PANE = "PREFERENCE_PANE",
 }
 
-export enum ScratchPadColor {
-	SYSTEM = "SYSTEM",
-	BLUE = "BLUE",
-	ORANGE = "ORANGE",
-}
-
 const minisearch = new MiniSearch({
 	fields: ["name", "localizedName", "alias", "type"],
 	storeFields: [
@@ -138,7 +133,7 @@ const defaultSearchFolders = [
 ];
 
 export type UIStore = ReturnType<typeof createUIStore>;
-type SearchEngine = "google" | "bing" | "duckduckgo" | "perplexity" | "custom";
+type SearchEngine = PortableSettings["searchEngine"];
 
 const itemsThatShouldShowWindow = [
 	"emoji_picker",
@@ -458,12 +453,10 @@ export const createUIStore = (root: IRootStore) => {
 		calendarWidgetFontFamily: "JetBrains Mono" as string | null,
 		toastCornerRadius: DEFAULT_TOAST_CORNER_RADIUS,
 		isToastShadowEnabled: true,
-		globalShortcut: "option" as "command" | "option" | "control",
+		globalShortcut: "option" as PortableSettings["globalShortcut"],
 		scratchpadShortcut: "command" as "command" | "option" | "none",
 		clipboardManagerShortcut: "shift" as "shift" | "option" | "none",
-		showWindowOn: "screenWithFrontmost" as
-			| "screenWithFrontmost"
-			| "screenWithCursor",
+		showWindowOn: "screenWithFrontmost" as PortableSettings["showWindowOn"],
 		query: "",
 		selectedIndex: 0,
 		focusedWidget: Widget.SEARCH,

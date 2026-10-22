@@ -2,21 +2,21 @@
 // Merges the repo-local sol.local.json into ~/.config/sol/config.json.
 // Run only while Sol is not running: Sol rewrites config.json from memory
 // whenever a persisted setting changes, which would discard these values.
-import { PORTABLE_KEYS } from "../src/stores/configKeys";
+import { z } from "zod";
+import { PORTABLE_SETTINGS_SCHEMA } from "../src/stores/configSchema";
 
 const LOCAL_SETTINGS_FILE_NAME = "sol.local.json";
+const LOCAL_SETTINGS_SCHEMA = PORTABLE_SETTINGS_SCHEMA.partial().strict();
 
 export function mergeLocalSettings(config, localSettings) {
-	const unknownKeys = Object.keys(localSettings).filter(
-		(key) => !PORTABLE_KEYS.includes(key),
-	);
-	if (unknownKeys.length > 0) {
+	const result = LOCAL_SETTINGS_SCHEMA.safeParse(localSettings);
+	if (!result.success) {
 		throw new Error(
-			`Unknown settings in ${LOCAL_SETTINGS_FILE_NAME}: ${unknownKeys.join(", ")}`,
+			`Invalid ${LOCAL_SETTINGS_FILE_NAME}:\n${z.prettifyError(result.error)}`,
 		);
 	}
 
-	return { ...config, ...localSettings };
+	return { ...config, ...result.data };
 }
 
 if (import.meta.main) {
