@@ -2,17 +2,6 @@
 	"name": "sol",
 	"version": "2.1.364",
 	"private": true,
-	"scripts": {
-		"start": "react-native start",
-		"macos": "react-native run-macos --scheme debug",
-		"bump": "./scripts/bump-version.sh",
-		"permissions:reset": "tccutil reset Calendar com.alexgorbatchev.sol && tccutil reset Accessibility com.alexgorbatchev.sol",
-		"dev": "bundle exec fastlane dev && rimraf releases/Sol.app && open /Applications/Sol.app",
-		"release": "bundle exec fastlane release",
-		"fix-dependencies": "rnx-align-deps --write",
-		"pods": "cd macos && rm -rf Podfile.lock && bundle exec pod install && xcodebuild -resolvePackageDependencies -workspace sol.xcworkspace -scheme debug",
-		"typecheck": "tsc --noEmit"
-	},
 	"dependencies": {
 		"@expo/plist": "0.5.2",
 		"@legendapp/list": "3.0.0-beta.53",

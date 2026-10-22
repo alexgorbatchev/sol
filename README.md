@@ -95,11 +95,14 @@ Once you have everything installed run the following commands
 mise plugin add cocoapods
 # To enable hooks
 mise settings experimental=true
-# Will install all bun, ruby and run the installation of dependencies
+# Will install bun, just, ruby and run the installation of dependencies
 mise install
 
 # You can then run the app with
-bun macos
+just macos
+
+# List all project recipes
+just
 ```
 
 ## License

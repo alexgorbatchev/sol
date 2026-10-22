@@ -14,7 +14,7 @@ platform :mac do
     # )
 
     Dir.chdir("..") do
-      sh("bun", "bump")
+      sh("just", "bump")
     end
 
     version = get_version_number(xcodeproj: "./macos/sol.xcodeproj")
