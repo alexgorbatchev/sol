@@ -1,15 +1,17 @@
 import {
-	PORTABLE_KEYS,
-	RUNTIME_CONFIG_KEYS,
 	readJsonConfig,
 	readJsonRuntimeState,
-	type PortableKey,
-	UI_PERSISTED_KEYS,
-	type UIPersistedKey,
-	type RuntimeConfigKey,
 	writeJsonConfig,
 	writeJsonRuntimeState,
 } from "./config";
+import {
+	PORTABLE_KEYS,
+	type PortableKey,
+	RUNTIME_CONFIG_KEYS,
+	type RuntimeConfigKey,
+	UI_PERSISTED_KEYS,
+	type UIPersistedKey,
+} from "./configKeys";
 
 export type PersistedStoreKey = "calendar" | "clipboard" | "emoji";
 

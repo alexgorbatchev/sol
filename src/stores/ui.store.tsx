@@ -29,7 +29,7 @@ import {
 } from "react-native";
 import RNRestart from "react-native-restart-newarch";
 import type { IRootStore } from "store";
-import { PORTABLE_KEYS, UI_PERSISTED_KEYS } from "./config";
+import { PORTABLE_KEYS, UI_PERSISTED_KEYS } from "./configKeys";
 import { createBaseItems } from "./items";
 import {
 	readPersistedUIState,

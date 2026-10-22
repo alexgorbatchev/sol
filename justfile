@@ -2,6 +2,7 @@ export PATH := justfile_directory() / "node_modules/.bin" + ":" + env("PATH")
 
 debug_bundle_id := "com.alexgorbatchev.sol.debug"
 release_bundle_id := "com.alexgorbatchev.sol"
+upstream_bundle_id := "com.ospfranco.sol"
 
 default:
     @just --list
@@ -14,10 +15,33 @@ start:
 macos:
     SENTRY_DISABLE_AUTO_UPLOAD=true react-native run-macos --scheme debug
 
-# Quit the running debug app, then rebuild and relaunch it
-restart:
-    osascript -e 'if application id "{{ debug_bundle_id }}" is running then tell application id "{{ debug_bundle_id }}" to quit'
-    {{ just_executable() }} macos
+# Replace any running Sol with the last-built debug app, applying sol.local.json
+run: quit apply-local-settings
+    curl -sf http://localhost:8081/status > /dev/null || { echo "Metro is not running; start it with: just start" >&2; exit 1; }
+    open -b {{ debug_bundle_id }}
+
+# Replace any running Sol with a freshly built debug app, applying sol.local.json
+restart: quit apply-local-settings macos
+
+# Quit every running Sol build (debug, fork release, upstream) and wait for it to exit
+quit:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    for bundle_id in {{ debug_bundle_id }} {{ release_bundle_id }} {{ upstream_bundle_id }}; do
+        [[ -z "$(lsappinfo find bundleid="$bundle_id")" ]] && continue
+        echo "Quitting $bundle_id"
+        osascript -e "tell application id \"$bundle_id\" to quit"
+        for _ in {1..50}; do
+            [[ -z "$(lsappinfo find bundleid="$bundle_id")" ]] && continue 2
+            sleep 0.1
+        done
+        echo "$bundle_id did not quit within 5s" >&2
+        exit 1
+    done
+
+# Merge sol.local.json into ~/.config/sol/config.json (run while Sol is not running)
+apply-local-settings:
+    bun scripts/apply-local-settings.js
 
 # Bump the patch version, tag and push
 bump:
@@ -55,7 +79,7 @@ typecheck:
 
 # Run the Bun test suite
 test:
-    bun test src
+    bun test src scripts
 
 # Show a Sol toast through the sol:// URL scheme
 toast text variant="none" timeout="4" bundle_id=debug_bundle_id:

@@ -101,6 +101,9 @@ mise install
 # You can then run the app with
 just macos
 
+# Replace any running Sol with the debug build, applying settings from sol.local.json
+just run
+
 # List all project recipes
 just
 ```
