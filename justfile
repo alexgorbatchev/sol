@@ -7,6 +7,11 @@ upstream_bundle_id := "com.ospfranco.sol"
 default:
     @just --list
 
+# Install JavaScript and native dependencies
+install:
+    bun install --frozen-lockfile
+    {{ just_executable() }} pods
+
 # Start the Metro bundler
 start:
     react-native start
@@ -52,25 +57,64 @@ permissions-reset:
     tccutil reset Calendar {{ release_bundle_id }}
     tccutil reset Accessibility {{ release_bundle_id }}
 
-# Build the release app via fastlane and open the installed copy
-dev:
-    bundle exec fastlane dev
-    rm -rf releases/Sol.app
-    open /Applications/Sol.app
+# Build a local release app
+build:
+    SENTRY_DISABLE_AUTO_UPLOAD=true xcodebuild -workspace macos/sol.xcworkspace -scheme release -configuration Release -derivedDataPath .tmp/DerivedData build
 
-# Build, sign, notarize and publish a release
-release:
-    bundle exec fastlane release
+# Build and launch the local release app
+dev: build
+    open .tmp/DerivedData/Build/Products/Release/sol.app
+
+# Archive and export a Developer ID signed release
+archive:
+    mkdir -p .tmp
+    xcodebuild -workspace macos/sol.xcworkspace -scheme release -configuration Release -archivePath .tmp/sol.xcarchive clean archive
+    xcodebuild -exportArchive -archivePath .tmp/sol.xcarchive -exportPath .tmp/export -exportOptionsPlist macos/ExportOptions.plist
+
+# Notarize, staple and package a release using stored notarytool credentials
+package $profile: archive
+    #!/usr/bin/env bash
+    set -euo pipefail
+    version=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' .tmp/export/sol.app/Contents/Info.plist)
+    mkdir -p releases .tmp/dmg
+    ditto -c -k --sequesterRsrc --keepParent .tmp/export/sol.app .tmp/notarize.zip
+    xcrun notarytool submit .tmp/notarize.zip --keychain-profile "$profile" --wait
+    xcrun stapler staple .tmp/export/sol.app
+    xcrun stapler validate .tmp/export/sol.app
+    ditto -c -k --sequesterRsrc --keepParent .tmp/export/sol.app "releases/$version.zip"
+    rm -rf .tmp/dmg/sol.app
+    ditto .tmp/export/sol.app .tmp/dmg/sol.app
+    ln -sfn /Applications .tmp/dmg/Applications
+    hdiutil create -ov -volname Sol -srcfolder .tmp/dmg -fs APFS -format ULFO "releases/$version.dmg"
+
+# Publish packaged assets for an existing remote tag; update the local Sparkle feed
+release $profile $notes:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    test -s "$notes"
+    version=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' macos/sol-macOS/Info.plist)
+    gh auth status
+    test -n "$(git ls-remote --tags origin "refs/tags/$version")"
+    git diff --quiet "$version" -- . ':!releases'
+    "{{ just_executable() }}" package "$profile"
+    rm -rf .tmp/appcast
+    mkdir -p .tmp/appcast
+    cp "releases/$version.zip" .tmp/appcast/
+    cp "$notes" ".tmp/appcast/$version.md"
+    if test -f releases/appcast.xml; then cp releases/appcast.xml .tmp/appcast/; fi
+    macos/Pods/Sparkle/bin/generate_appcast --maximum-deltas 0 --embed-release-notes --download-url-prefix "https://github.com/alexgorbatchev/sol/releases/download/$version/" .tmp/appcast
+    gh release create "$version" "releases/$version.zip" "releases/$version.dmg" --repo alexgorbatchev/sol --verify-tag --title "$version" --notes-file "$notes"
+    cp .tmp/appcast/appcast.xml releases/appcast.xml
+    echo 'Release published. Review, commit and push releases/appcast.xml to distribute the Sparkle update.'
 
 # Align React Native dependency versions
 fix-dependencies:
     rnx-align-deps --write
 
-# Reinstall CocoaPods and resolve Swift packages
+# Install locked CocoaPods dependencies and resolve Swift packages
 [working-directory('macos')]
 pods:
-    rm -rf Podfile.lock
-    bundle exec pod install
+    pod install
     xcodebuild -resolvePackageDependencies -workspace sol.xcworkspace -scheme debug
 
 # Typecheck the TypeScript sources

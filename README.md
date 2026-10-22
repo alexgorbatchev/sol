@@ -81,32 +81,7 @@ When those emoji become supported after an OS upgrade, they participate in the n
 
 ## Contributing
 
-You need to set up your machine for macOS development with React Native. Basically you need to install:
-
-- Mise (https://mise.jdx.dev/)
-- Xcode
-- Cocoapods
-
-Follow any of the online tutorials to set up your machine for iOS/MacOS React Native development.
-
-Once you have everything installed run the following commands
-
-```sh
-mise plugin add cocoapods
-# To enable hooks
-mise settings experimental=true
-# Will install bun, just, ruby and run the installation of dependencies
-mise install
-
-# You can then run the app with
-just macos
-
-# Replace any running Sol with the debug build, applying settings from sol.local.json
-just run
-
-# List all project recipes
-just
-```
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup and justfile commands.
 
 ## License
 
