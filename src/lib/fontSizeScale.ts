@@ -28,3 +28,16 @@ export const FONT_SIZE_SCALE_FACTORS = {
 } as const;
 
 export type FontSizeScale = keyof typeof FONT_SIZE_SCALE_FACTORS;
+
+// `--font-size-<step>` CSS variables consumed by the `text-*` utilities in `tailwind.config.js`.
+export function getFontSizeVariables(
+	scale: FontSizeScale,
+): Record<string, string> {
+	const scaleFactor = FONT_SIZE_SCALE_FACTORS[scale];
+	return Object.fromEntries(
+		Object.entries(FONT_SIZE_BASE_PX).map(([step, basePx]) => [
+			`--font-size-${step}`,
+			`${Math.round(basePx * scaleFactor)}px`,
+		]),
+	);
+}

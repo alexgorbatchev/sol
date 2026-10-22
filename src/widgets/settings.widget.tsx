@@ -6,6 +6,7 @@ import { useStore } from "store";
 import { About } from "./settings/about";
 import { Appearance } from "./settings/appearance";
 import { Calendars } from "./settings/calendars";
+import { FontPreview } from "./settings/fontPreview";
 import { General } from "./settings/general";
 import { Items } from "./settings/items";
 import { Scripts } from "./settings/scripts";
@@ -19,7 +20,8 @@ type ITEM =
 	| "ITEMS"
 	| "SCRIPTS"
 	| "CALENDARS"
-	| "APPEARANCE";
+	| "APPEARANCE"
+	| "FONT_PREVIEW";
 
 export const SettingsWidget: FC = observer(() => {
 	const store = useStore();
@@ -35,6 +37,7 @@ export const SettingsWidget: FC = observer(() => {
 				{selected === "SCRIPTS" && <Scripts />}
 				{selected === "CALENDARS" && <Calendars />}
 				{selected === "APPEARANCE" && <Appearance />}
+				{__DEV__ && selected === "FONT_PREVIEW" && <FontPreview />}
 				{selected === "ABOUT" && <About />}
 			</View>
 			{showKeyboardRecorder && (

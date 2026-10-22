@@ -64,6 +64,14 @@ export const Sidebar = ({
 				onPress={() => setSelected("APPEARANCE")}
 				title="Appearance"
 			/>
+			{__DEV__ && (
+				<SelectableButton
+					icon={Assets.display}
+					selected={selected === "FONT_PREVIEW"}
+					onPress={() => setSelected("FONT_PREVIEW")}
+					title="Font Preview"
+				/>
+			)}
 		</View>
 	);
 };
