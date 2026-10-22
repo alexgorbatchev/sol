@@ -130,7 +130,7 @@ toast text variant="none" timeout="4" bundle_id=debug_bundle_id:
     open -g -b {{ bundle_id }} "sol://toast?text={{ encode_uri_component(text) }}&variant={{ encode_uri_component(variant) }}&timeout={{ encode_uri_component(timeout) }}"
 
 # Send a sequence of Sol toasts covering each variant and back-to-back replacement
-test-notification bundle_id=debug_bundle_id:
+test-notifications bundle_id=debug_bundle_id:
     {{ just_executable() }} toast "Success toast with a long message to check that everything fits 🍞" success 3 {{ bundle_id }}
     sleep 4
     {{ just_executable() }} toast "Error toast with a long message to check that everything fits 🍞" error 3 {{ bundle_id }}
