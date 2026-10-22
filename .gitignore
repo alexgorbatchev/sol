@@ -2,10 +2,6 @@
 #
 .tmp/
 
-# Personal Sol settings applied by `just run` / `just restart`
-#
-sol.local.json
-
 # OSX
 #
 .DS_Store

@@ -1,0 +1,8 @@
+{
+  "fontFamily": "Maple Mono Normal NF",
+  "fontSizeScale": "medium",
+  "translationWidgetFontFamily": "Maple Mono Normal NF",
+  "calendarWidgetFontFamily": "Maple Mono Normal NF",
+  "toastCornerRadius": 16,
+  "isToastShadowEnabled": true
+}
