@@ -83,6 +83,39 @@ class AppDelegate: RCTAppDelegate {
     PanelManager.shared.showWindow()
   }
 
+  // `override` only because Swift mirrors NSApplicationDelegate's optional methods onto
+  // RCTAppDelegate; RCTAppDelegate has no implementation, so super must not be called.
+  override func application(_ application: NSApplication, open urls: [URL]) {
+    urls.forEach(handleURL)
+  }
+
+  // sol://toast?text=...&variant=success|error|none&timeout=<seconds>
+  private func handleURL(_ url: URL) {
+    guard url.scheme == "sol",
+      let components = URLComponents(url: url, resolvingAgainstBaseURL: false)
+    else {
+      return
+    }
+
+    let query = Dictionary(
+      (components.queryItems ?? []).map { ($0.name, $0.value ?? "") },
+      uniquingKeysWith: { _, last in last }
+    )
+
+    switch components.host {
+    case "toast":
+      guard let text = query["text"], !text.isEmpty else {
+        print("sol://toast requires a non-empty text parameter: \(url)")
+        return
+      }
+      let timeout = query["timeout"].flatMap(Double.init).map { NSNumber(value: $0) }
+      ToastManager.shared.showToast(
+        text, variant: query["variant"] ?? "none", timeout: timeout, image: nil)
+    default:
+      print("Unhandled sol:// URL: \(url)")
+    }
+  }
+
   func checkForUpdates() {
     DispatchQueue.main.async {
       self.updaterController.checkForUpdates(self)
