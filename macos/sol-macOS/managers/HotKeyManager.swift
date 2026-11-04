@@ -32,6 +32,11 @@ final class HotKeyManager {
     mainHotKey.keyUpHandler = PanelManager.shared.toggle
 
     NSEvent.addLocalMonitorForEvents(matching: .keyDown) {
+      // Navigation keys belong to the search panel; other windows handle their own.
+      guard PanelManager.shared.isPanel($0.window) else {
+        return $0
+      }
+
       // 36 enter
       // 123 arrow left
       // 124 arrow right

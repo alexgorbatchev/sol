@@ -13,7 +13,11 @@ just start
 
 In another terminal, build and launch the debug app with `just macos`.
 Use `just restart` to rebuild it, or `just run` to launch the last debug build.
-Both apply the optional `sol.local.json` settings.
+Both apply the optional `sol.local.json` settings. On macOS 26, `just glass-lab`
+launches the last debug build with Glass Lab: a preview window shaped like the
+main panel and a window of Liquid Glass controls for it, including private
+`NSGlassEffectView` settings. Its Copy values button puts the current settings
+on the clipboard as JSON.
 
 `just pods` installs native dependencies while retaining `macos/Podfile.lock`.
 `just test` runs the tests, `just typecheck` checks TypeScript, and `just` lists

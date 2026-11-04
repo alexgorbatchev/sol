@@ -8,6 +8,7 @@ import Sparkle
 class AppDelegate: RCTAppDelegate {
   private var updaterController: SPUStandardUpdaterController!
   private var mediaKeyForwarder: MediaKeyForwarder!
+  private var glassLab: GlassLab?
   private let imagesPasteboardDirectory: URL = {
     let home = FileManager.default.homeDirectoryForCurrentUser
     return home
@@ -81,6 +82,9 @@ class AppDelegate: RCTAppDelegate {
     mediaKeyForwarder = MediaKeyForwarder()
 
     PanelManager.shared.showWindow()
+
+    glassLab = GlassLab.makeIfRequested()
+    glassLab?.show()
   }
 
   // `override` only because Swift mirrors NSApplicationDelegate's optional methods onto

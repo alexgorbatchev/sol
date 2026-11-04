@@ -7,7 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		11D6EBDEA6C7717675109BCE /* GlassLabWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = F38BECA3A33C382B74D3F49B /* GlassLabWindow.swift */; };
 		3919C725599C8DA45324A5C6 /* libPods-macOS.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 1194CEEB2780EBB1CE91CBEB /* libPods-macOS.a */; };
+		3C3887F7B7C071A6A9FF84F9 /* GlassLab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FC39DE50A5257EB79D70EE1 /* GlassLab.swift */; };
 		514201522437B4B40078DB4F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 514201512437B4B40078DB4F /* Assets.xcassets */; };
 		514201552437B4B40078DB4F /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 514201532437B4B40078DB4F /* Main.storyboard */; };
 		6EDA73BEA15B4613298AEC42 /* FontHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EDA73BEF957BF11BC009619 /* FontHelper.swift */; };
@@ -84,6 +86,7 @@
 		514201542437B4B40078DB4F /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
 		514201562437B4B40078DB4F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		514201592437B4B40078DB4F /* sol.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = sol.entitlements; sourceTree = "<group>"; };
+		5FC39DE50A5257EB79D70EE1 /* GlassLab.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GlassLab.swift; sourceTree = "<group>"; };
 		6EDA73BEF957BF11BC009619 /* FontHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FontHelper.swift; sourceTree = "<group>"; };
 		7008230C296A9D5800E8978A /* BookmarkHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookmarkHelper.swift; sourceTree = "<group>"; };
 		700A18D7279DBBE40096C830 /* ApplicationSearcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApplicationSearcher.swift; sourceTree = "<group>"; };
@@ -160,6 +163,7 @@
 		70FEADF629E496D1008B5F36 /* processes.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = processes.h; sourceTree = "<group>"; };
 		8893925B66AC7320A4EB378E /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		95E8C102E7DEC7DFB286A43C /* Pods-macOS.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-macOS.release.xcconfig"; path = "Target Support Files/Pods-macOS/Pods-macOS.release.xcconfig"; sourceTree = "<group>"; };
+		F38BECA3A33C382B74D3F49B /* GlassLabWindow.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GlassLabWindow.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -253,6 +257,7 @@
 				700F266829F5026B002CA8F1 /* BlurView.swift */,
 				70AAC11F29F7AB9B004AD3E7 /* GradientView.m */,
 				70AAC12129F7AC17004AD3E7 /* GradientView.swift */,
+				F38BECA3A33C382B74D3F49B /* GlassLabWindow.swift */,
 			);
 			path = views;
 			sourceTree = "<group>";
@@ -265,6 +270,7 @@
 				70A25D482D33B9C500165270 /* ToastManager.swift */,
 				70A25D462D33B4D300165270 /* HotKeyManager.swift */,
 				70A25D442D33AF3E00165270 /* PanelManager.swift */,
+				5FC39DE50A5257EB79D70EE1 /* GlassLab.swift */,
 			);
 			path = managers;
 			sourceTree = "<group>";
@@ -652,6 +658,8 @@
 				700A99F22C33D6E30049831F /* QRGenerator.swift in Sources */,
 				70E80B5F294C6EDE0094F1B5 /* MetadataExtractorError.swift in Sources */,
 				70B2D5902824254B0005D80A /* WindowManager.swift in Sources */,
+				11D6EBDEA6C7717675109BCE /* GlassLabWindow.swift in Sources */,
+				3C3887F7B7C071A6A9FF84F9 /* GlassLab.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

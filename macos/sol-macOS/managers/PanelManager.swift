@@ -12,6 +12,11 @@ enum PreferredScreen {
 
   @objc static public let shared = PanelManager()
 
+  /// Whether `window` is the search panel, the only window whose keys Sol’s JS handles.
+  func isPanel(_ window: NSWindow?) -> Bool {
+    window === mainWindow
+  }
+
   public func setRootView(_ rootView: NSView) {
     mainWindow.contentView!.addSubview(rootView)
     self.rootView = rootView

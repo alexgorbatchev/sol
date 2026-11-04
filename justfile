@@ -21,9 +21,15 @@ macos:
     SENTRY_DISABLE_AUTO_UPLOAD=true react-native run-macos --scheme debug
 
 # Replace any running Sol with the last-built debug app, applying sol.local.json
-run: quit apply-local-settings
+run: quit apply-local-settings _open-debug
+
+# Like run, with the Glass Lab controls for trying Liquid Glass on the panel (macOS 26+)
+glass-lab: quit apply-local-settings (_open-debug "--env SOL_GLASS_LAB=1")
+
+[private]
+_open-debug open_args="":
     curl -sf http://localhost:8081/status > /dev/null || { echo "Metro is not running; start it with: just start" >&2; exit 1; }
-    open -b {{ debug_bundle_id }}
+    open -b {{ debug_bundle_id }} {{ open_args }}
 
 # Replace any running Sol with a freshly built debug app, applying sol.local.json
 restart: quit apply-local-settings macos
