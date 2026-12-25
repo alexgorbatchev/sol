@@ -2581,7 +2581,7 @@ PODS:
     - Sentry/Core (= 9.8.0)
   - Sentry/Core (9.8.0)
   - SocketRocket (0.7.1)
-  - Sparkle (2.9.5)
+  - Sparkle (2.9.6)
   - Yoga (0.0.0)
 
 DEPENDENCIES:
@@ -2907,9 +2907,9 @@ SPEC CHECKSUMS:
   RNSentry: d9c281d2d09d7906fa9d783c4ecef80182c7db40
   Sentry: 88746bf877eff714bc45315a39ad1d1efea2cdda
   SocketRocket: d4aabe649be1e368d1318fdf28a022d714d65748
-  Sparkle: 3ed3ee66c8526fcba244d06edef5f009d3bbc6ba
+  Sparkle: b8c9cf4ced217ffc708a1ca5f988a7ba877658db
   Yoga: 8a0df683a71bee13fe0b9d8b653d1a062ff65b2e
 
 PODFILE CHECKSUM: 6573b8f5fcaa36fa2aeef89a9b57d32c7fc47747
 
-COCOAPODS: 1.16.2
+COCOAPODS: 1.17.0
