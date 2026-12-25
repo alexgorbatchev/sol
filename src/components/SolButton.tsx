@@ -15,7 +15,6 @@ export const SolButton: FC<Props> = ({ title, ...props }) => {
 	const [isHovered, hoverOn, hoverOff] = useBoolean();
 	return (
 		<TouchableOpacity
-			// @ts-expect-error
 			onMouseEnter={hoverOn}
 			onMouseLeave={hoverOff}
 			className={clsx(

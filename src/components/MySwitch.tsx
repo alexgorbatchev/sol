@@ -12,7 +12,6 @@ export const MySwitch: FC<Props> = ({ value, onValueChange, disabled }) => {
 	return (
 		<TouchableOpacity
 			disabled={disabled}
-			// @ts-expect-error
 			enableFocusRing={false}
 			onPress={() => {
 				onValueChange(!value);

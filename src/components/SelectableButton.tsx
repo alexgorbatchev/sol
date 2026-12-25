@@ -38,7 +38,6 @@ export const SelectableButton: FC<SelectableButtonProps> = ({
 			onMouseEnter={hoverOn}
 			onMouseLeave={hoverOff}
 			{...props}
-			// @ts-expect-error
 			enableFocusRing={false}
 		>
 			<View

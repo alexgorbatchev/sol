@@ -88,7 +88,6 @@ export const Dropdown = ({
 					setHeight(layoutHeight);
 					setWidth(layoutWidth);
 				}}
-				// @ts-expect-error
 				onMouseEnter={hoverOn}
 				onMouseLeave={hoverOff}
 				enableFocusRing={false}

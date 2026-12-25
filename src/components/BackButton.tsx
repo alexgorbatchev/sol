@@ -23,7 +23,6 @@ export const BackButton: FC<Props> = observer((props) => {
 			onMouseEnter={hoverOn}
 			onMouseLeave={hoverOff}
 			{...props}
-			// @ts-ignore
 			enableFocusRing={false}
 		>
 			<View

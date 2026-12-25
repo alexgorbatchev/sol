@@ -34,7 +34,6 @@ const CalendarItem = ({ item }: { item: INativeEvent }) => {
 
 	return (
 		<TouchableWithoutFeedback
-			// @ts-expect-error
 			onMouseEnter={hoverOn}
 			onMouseLeave={hoverOff}
 			onPress={pressCallback}
